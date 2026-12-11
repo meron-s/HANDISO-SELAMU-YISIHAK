@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "title": "International Impact | Dr. Selamu Yisihak Handiso",
+    "description": "China–Africa skills cooperation, Ethiopia Luban Workshop, EPIP training, and Center of Excellence for Engineering impact."
+  },
+  "eyebrow": "Collaboration · Programs · Partnerships",
+  "h1Prefix": "China–Africa",
+  "h1Highlight": "Impact & Cooperation",
+  "lead": "Translating international engineering partnerships into practical skills, training systems, and institutional excellence.",
+  "nodes": [
+    {
+      "id": "addis",
+      "city": "Addis Ababa, Ethiopia",
+      "label": "Hub · Ethiopia",
+      "summary": "Center of Excellence for Engineering (CEE) at the Federal TVET Institute, Ethiopia Luban Workshop (inaugurated April 2021), and China-Africa-UNIDO Center of Excellence (launched November 2024).",
+      "x": 270,
+      "y": 132,
+      "color": "gold"
+    },
+    {
+      "id": "tianjin",
+      "city": "Tianjin, China",
+      "label": "Training & Research",
+      "summary": "Tianjin University of Technology and Education (TUTE): doctoral research (2019–2023), 139-hour EPIP Level 1 key-teacher training (2021), and Tianjin Bono Robot R&D.",
+      "x": 540,
+      "y": 72,
+      "color": "blue"
+    },
+    {
+      "id": "chongqing",
+      "city": "Chongqing, China",
+      "label": "2024 Forum & MOU",
+      "summary": "2024 Equipment Manufacturing Forum (3 December 2024): signing ceremony for the China–Ethiopia Excellent and Well Skilled Technical Talent Training Project.",
+      "x": 506,
+      "y": 98,
+      "color": "blue"
+    }
+  ],
+  "programs": [
+    {
+      "name": "Ethiopia Luban Workshop & EPIP Training",
+      "partners": "Tianjin University of Technology and Education (TUTE) · Ethiopian Technical University",
+      "period": "2021 – Present",
+      "role": "Key Teacher & Trainer (EPIP Level 1, 139 hours)",
+      "description": "Inaugurated on 28 April 2021 in Addis Ababa, the Ethiopia Luban Workshop pairs Chinese vocational equipment and the Engineering Practice Innovation Project (EPIP) teaching model with Ethiopian technical education.",
+      "basePath": "/images/01-professional-profile/gallery-epip-launch",
+      "alt": "Dr. Selamu Yisihak Handiso speaking at the TUTE podium during the Ethiopian EPIP Research Center and robotics competition launch.",
+      "sourceLabel": "China Daily Luban Coverage",
+      "sourceUrl": "https://regional.chinadaily.com.cn/tianjin/lubanws/2022-08/15/c_797886.htm"
+    },
+    {
+      "name": "China–Ethiopia Technical Talent Training MOU (EMF 2024)",
+      "partners": "Center of Excellence for Engineering (CEE) · China Machinery Industry Federation (CMIF)",
+      "period": "December 2024",
+      "role": "Institutional Representative & Signatory",
+      "description": "At the 2024 Equipment Manufacturing Forum in Chongqing, Ethiopian and Chinese engineering institutions signed a cooperation memorandum for technical talent training and evaluation.",
+      "basePath": "/images/06-international-collaboration/gallery-signing",
+      "alt": "Signing ceremony on stage at the 2024 Equipment Manufacturing Forum in Chongqing, China.",
+      "sourceLabel": "Collection 06 Archive",
+      "sourceUrl": ""
+    },
+    {
+      "name": "Center of Excellence for Engineering (CEE)",
+      "partners": "Federal TVET Institute · Addis Ababa, Ethiopia",
+      "period": "Verified April 2025",
+      "role": "Chief Executive Officer (CEE)",
+      "description": "Advancing plans for a smart manufacturing unit, virtual-reality-enabled training, and modern industrial skills at the Federal TVET Institute.",
+      "basePath": "/images/06-international-collaboration/gallery-emf-ceremony",
+      "alt": "Dr. Selamu Yisihak Handiso and international delegates at the 2024 Equipment Manufacturing Forum launch ceremony.",
+      "sourceLabel": "AllAfrica / Ethiopian Press Agency",
+      "sourceUrl": "https://allafrica.com/stories/202504170639.html"
+    }
+  ],
+  "partnersText": [
+    "Tianjin University of Technology and Education (TUTE)",
+    "Federal TVET Institute (Ethiopia)",
+    "Ethiopian Technical University",
+    "China Machinery Industry Federation (CMIF)",
+    "Tianjin Bono Intelligent Robot Technology Co., Ltd.",
+    "China-Africa-UNIDO Center of Excellence (launched Nov 2024)"
+  ]
+}
