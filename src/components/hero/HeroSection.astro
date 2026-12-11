@@ -2,7 +2,6 @@
 import { ArrowDown, ArrowRight, Briefcase, Calendar, Download, Medal, User } from 'lucide-astro';
 import hero from '../../../content/home-hero.json';
 import HeroGearCircuitSvg from './HeroGearCircuitSvg.astro';
-import HeroPortraitPlaceholder from './HeroPortraitPlaceholder.astro';
 import HeroRobotArmSvg from './HeroRobotArmSvg.astro';
 import HeroSkylineSvg from './HeroSkylineSvg.astro';
 import HeroWorldMapSvg from './HeroWorldMapSvg.astro';
@@ -141,9 +140,33 @@ import HeroWorldMapSvg from './HeroWorldMapSvg.astro';
         </span>
       </aside>
 
-      <!-- Portrait placeholder (real photo pending Collection 01 upload) -->
+      <!-- Real client portrait (Collection 01) -->
       <div class="relative z-10 flex w-full justify-center lg:justify-start lg:pr-16">
-        <HeroPortraitPlaceholder />
+        <div
+          class="relative h-[430px] w-full max-w-[440px] overflow-hidden rounded-t-[28px] border-4 border-b-0 border-white/90 bg-sky-100 shadow-soft lg:h-[560px]"
+        >
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/images/01-professional-profile/hero-portrait/480.avif 480w, /images/01-professional-profile/hero-portrait/768.avif 768w"
+              sizes="(max-width: 1024px) 440px, 440px"
+            />
+            <source
+              type="image/webp"
+              srcset="/images/01-professional-profile/hero-portrait/480.webp 480w, /images/01-professional-profile/hero-portrait/768.webp 768w"
+              sizes="(max-width: 1024px) 440px, 440px"
+            />
+            <img
+              src="/images/01-professional-profile/hero-portrait/768.jpg"
+              alt="Dr. Selamu Yisihak Handiso in a dark pinstripe suit speaking at the World Vocational and Technical Education Development Conference."
+              width="768"
+              height="941"
+              fetchpriority="high"
+              decoding="async"
+              class="h-full w-full object-cover object-top"
+            />
+          </picture>
+        </div>
       </div>
 
       <!-- Original SVG robot arm (right edge) -->
