@@ -1,0 +1,91 @@
+---
+import { ExternalLink, Medal, Trophy } from 'lucide-astro';
+import achievements from '../../../content/home-achievements.json';
+import AchievementsPhotoPlaceholder from './AchievementsPhotoPlaceholder.astro';
+---
+
+<section
+  id="achievements"
+  class="relative border-t border-sky-200/60 bg-gradient-to-b from-[#F4FAFE] to-[#EAF5FC] py-10 xl:min-h-[295px] xl:py-[24px]"
+>
+  <div class="mx-auto max-w-canvas px-6 md:px-[62px]">
+    <!-- Section heading -->
+    <h2 class="font-heading text-[24px] leading-[1.2] text-navy-900 sm:text-[26px]">
+      <span class="font-extrabold uppercase">{achievements.headingBold}</span>{' '}
+      <span class="font-medium">{achievements.headingRegular}</span>
+    </h2>
+
+    <!-- Gold card + Vertical divider + Quote panel -->
+    <div
+      class="mt-4 grid grid-cols-1 items-stretch gap-6 xl:grid-cols-[475px_1px_1fr] xl:gap-[28px]"
+    >
+      <!-- Left: Gold-bordered achievements card -->
+      <div class="bg-achievements-gold flex flex-col justify-center rounded-[14px] px-5 py-2">
+        <ul class="divide-y divide-[#F0D9A0]">
+          {
+            achievements.items.map((item) => (
+              <li class="flex items-start gap-3.5 py-3">
+                <div class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">
+                  {item.icon === 'medal' ? (
+                    <Medal class="h-[34px] w-[34px] text-gold-500" />
+                  ) : (
+                    <Trophy class="h-[30px] w-[30px] text-gold-500" />
+                  )}
+                </div>
+                <div class="min-w-0">
+                  <div
+                    class:list={[
+                      'font-heading text-[15px] font-bold leading-snug',
+                      item.highlight ? 'uppercase text-[#B77900]' : 'text-[#7A4E00]',
+                    ]}
+                  >
+                    {item.title}
+                  </div>
+                  <div class="mt-0.5 text-[13px] leading-snug text-ink-500">{item.subtitle}</div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Vertical divider (desktop) -->
+      <div class="hidden h-full w-px bg-[#D5E3EF] xl:block" aria-hidden="true"></div>
+
+      <!-- Right: Glass quote panel with faded photo slot -->
+      <div
+        class="glass-card grid grid-cols-1 overflow-hidden rounded-[16px] md:grid-cols-[46%_54%] xl:min-h-[244px]"
+      >
+        <div class="flex flex-col justify-center p-6 lg:p-7">
+          <span
+            class="block font-heading text-[34px] font-extrabold leading-none text-gold-400"
+            aria-hidden="true"
+          >
+            &ldquo;
+          </span>
+          <blockquote
+            class="-mt-1 font-heading text-[20px] font-bold leading-[1.3] text-navy-900 lg:text-[23px]"
+          >
+            {achievements.quote.text}
+          </blockquote>
+          <footer class="mt-3 text-[13.5px] text-ink-500">
+            <span>&mdash; {achievements.quote.attribution}, </span>
+            <a
+              href={achievements.quote.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-medium text-blue-600 underline decoration-blue-400/60 underline-offset-2 hover:text-gold-600"
+            >
+              <span>{achievements.quote.sourceLabel}</span>
+              <ExternalLink class="h-3 w-3" aria-hidden="true" />
+            </a>
+          </footer>
+        </div>
+
+        <div class="relative h-full min-h-[200px]">
+          <AchievementsPhotoPlaceholder />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
