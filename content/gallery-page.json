@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "title": "Gallery | Dr. Selamu Yisihak Handiso",
+    "description": "Filterable photo and credential gallery across teaching, robotics competitions, international collaboration, and conferences."
+  },
+  "eyebrow": "Visual Archive · Collections 01–06",
+  "h1Prefix": "Photo & Credential",
+  "h1Highlight": "Gallery",
+  "lead": "Documented moments from robotics labs, international conferences, awards, and China–Ethiopia skills cooperation.",
+  "filters": [
+    { "id": "all", "label": "All Collections" },
+    { "id": "01", "label": "01 · Profile" },
+    { "id": "02", "label": "02 · Teaching & Engineering" },
+    { "id": "04", "label": "04 · Certificates" },
+    { "id": "05", "label": "05 · Awards" },
+    { "id": "06", "label": "06 · Collaboration" }
+  ],
+  "items": [
+    {
+      "id": "about-podium",
+      "collection": "01",
+      "collectionLabel": "01 · Professional Profile",
+      "basePath": "/images/01-professional-profile/about-podium",
+      "title": "World Vocational & Technical Education Development Conference",
+      "caption": "Presenting at the World Vocational and Technical Education Development Conference, Tianjin, August 2022.",
+      "alt": "Dr. Selamu Yisihak Handiso presenting at a podium during the 2022 World Vocational and Technical Education Development Conference.",
+      "date": "August 2022",
+      "place": "Tianjin, China",
+      "credit": "Client archive"
+    },
+    {
+      "id": "gallery-epip-launch",
+      "collection": "01",
+      "collectionLabel": "01 · Professional Profile",
+      "basePath": "/images/01-professional-profile/gallery-epip-launch",
+      "title": "Ethiopian EPIP Research Center & Robotics Competition Launch",
+      "caption": "Speaking at the TUTE podium for the Ethiopian EPIP Research Center cloud unveiling and robotics competition launch.",
+      "alt": "Dr. Selamu Yisihak Handiso speaking at the TUTE podium during the EPIP Research Center launch.",
+      "date": "2022",
+      "place": "Tianjin, China",
+      "credit": "Client archive"
+    },
+    {
+      "id": "teaching-robot-pendant",
+      "collection": "02",
+      "collectionLabel": "02 · Teaching & Engineering",
+      "basePath": "/images/02-teaching-and-engineering/teaching-robot-pendant",
+      "title": "Industrial Robot Teach-Pendant Training",
+      "caption": "Guiding hands-on industrial robot programming with a teach pendant beside an automated cell.",
+      "alt": "Dr. Selamu Yisihak Handiso guiding a trainee with a yellow robot teach pendant beside an industrial robot cell.",
+      "date": "2022",
+      "place": "Tianjin, China",
+      "credit": "Client archive"
+    },
+    {
+      "id": "teaching-equipment-cell",
+      "collection": "02",
+      "collectionLabel": "02 · Teaching & Engineering",
+      "basePath": "/images/02-teaching-and-engineering/teaching-equipment-cell",
+      "title": "Smart Manufacturing & Robotics Workstation",
+      "caption": "Inspecting an automated equipment manufacturing and robotics training station.",
+      "alt": "Dr. Selamu Yisihak Handiso operating a smart manufacturing and robotics workstation in a competition hall.",
+      "date": "2022",
+      "place": "Tianjin, China",
+      "credit": "Client archive"
+    },
+    {
+      "id": "achievements-referee",
+      "collection": "02",
+      "collectionLabel": "02 · Teaching & Engineering",
+      "basePath": "/images/02-teaching-and-engineering/achievements-referee",
+      "title": "Industrial Robot Competition Referee",
+      "caption": "Serving as a competition referee beside an industrial robot arm during a skills contest.",
+      "alt": "Dr. Selamu Yisihak Handiso serving as a referee beside an orange industrial robot arm.",
+      "date": "2022",
+      "place": "Tianjin, China",
+      "credit": "Client archive"
+    },
+    {
+      "id": "gallery-lab",
+      "collection": "02",
+      "collectionLabel": "02 · Teaching & Engineering",
+      "basePath": "/images/02-teaching-and-engineering/gallery-lab",
+      "title": "Mechatronics & Industrial Control Stations",
+      "caption": "Row of mechatronics and industrial robot training stations at the 2022 vocational skills competition.",
+      "alt": "Industrial automation and mechatronics training stations with an orange robot arm in a skills hall.",
+      "date": "August 2022",
+      "place": "Tianjin, China",
+      "credit": "Client archive"
+    },
+    {
+      "id": "wrcc-medals-badges",
+      "collection": "05",
+      "collectionLabel": "05 · Awards & Achievements",
+      "basePath": "/images/05-awards-and-achievements/wrcc-medals-badges",
+      "title": "WRCC Competitor Badge, Medals & Referee Credentials",
+      "caption": "World Robot Conference 2021 competitor badge, competition medals, and 2022 robotics referee badge.",
+      "alt": "World Robot Conference 2021 competitor badge, competition medals, and 2022 industrial robotics referee badge.",
+      "date": "2021 – 2022",
+      "place": "Beijing & Tianjin, China",
+      "credit": "Client archive"
+    },
+    {
+      "id": "embassy-appreciation-2021",
+      "collection": "04",
+      "collectionLabel": "04 · Certificates",
+      "basePath": "/images/04-certificates/embassy-appreciation-2021",
+      "title": "Embassy of Ethiopia Certificate of Appreciation",
+      "caption": "Certificate of Appreciation from the Embassy of Ethiopia in Beijing for Luban Workshop and EPIP contributions.",
+      "alt": "Certificate of Appreciation from the Embassy of Ethiopia in Beijing awarded to Handiso Selamu Yisihak in September 2021.",
+      "date": "September 2021",
+      "place": "Beijing, China",
+      "credit": "Client archive"
+    },
+    {
+      "id": "bono-robot-appointment-2021",
+      "collection": "04",
+      "collectionLabel": "04 · Certificates",
+      "basePath": "/images/04-certificates/bono-robot-appointment-2021",
+      "title": "Tianjin Bono Robot R&D Engineer Appointment",
+      "caption": "Appointment certificate as International Exchange Researcher and Robot R&D Engineer (2021–2023).",
+      "alt": "Bilingual appointment certificate from Tianjin Bono Intelligent Robot Technology Co., Ltd.",
+      "date": "October 2021",
+      "place": "Tianjin, China",
+      "credit": "Client archive"
+    },
+    {
+      "id": "gallery-signing",
+      "collection": "06",
+      "collectionLabel": "06 · International Collaboration",
+      "basePath": "/images/06-international-collaboration/gallery-signing",
+      "title": "China–Ethiopia Technical Talent Training MOU Signing",
+      "caption": "Signing ceremony for the China–Ethiopia Technical Talent Training Project at EMF 2024 in Chongqing.",
+      "alt": "Signing ceremony on stage at the 2024 Equipment Manufacturing Forum in Chongqing, China.",
+      "date": "December 2024",
+      "place": "Chongqing, China",
+      "credit": "Client archive"
+    },
+    {
+      "id": "gallery-emf-ceremony",
+      "collection": "06",
+      "collectionLabel": "06 · International Collaboration",
+      "basePath": "/images/06-international-collaboration/gallery-emf-ceremony",
+      "title": "EMF 2024 International Cooperation Launch",
+      "caption": "International delegates launching a cooperation initiative on stage at the 2024 Equipment Manufacturing Forum.",
+      "alt": "Dr. Selamu Yisihak Handiso and international delegates launching a cooperation initiative on stage in Chongqing.",
+      "date": "December 2024",
+      "place": "Chongqing, China",
+      "credit": "Client archive"
+    }
+  ]
+}
