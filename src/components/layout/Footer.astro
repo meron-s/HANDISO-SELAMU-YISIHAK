@@ -18,7 +18,7 @@ import site from '../../../content/site.json';
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${social.label} profile`}
-              class="inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-navy-900 text-navy-900 transition-colors hover:border-gold-500 hover:text-gold-500"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] border-navy-900 text-navy-900 transition-colors hover:border-gold-600 hover:text-gold-600"
             >
               {social.id === 'linkedin' && <Linkedin class="h-4 w-4" aria-hidden="true" />}
             </a>
@@ -52,7 +52,7 @@ import site from '../../../content/site.json';
         </span>
         <a
           href="/privacy"
-          class="text-xs text-ink-500 underline-offset-2 hover:text-gold-600 hover:underline"
+          class="inline-flex min-h-[36px] items-center px-1.5 text-xs text-ink-500 underline-offset-2 hover:text-gold-600 hover:underline"
         >
           Privacy
         </a>

@@ -25,8 +25,14 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--gold-500);
+    outline: 2px solid var(--navy-900);
     outline-offset: 3px;
+  }
+
+  section[id],
+  article[id],
+  div[id] {
+    scroll-margin-top: 96px;
   }
 }
 
@@ -187,7 +193,7 @@
 }
 
 .btn-blue:hover {
-  background-color: #1779ae;
+  background-color: #105e88;
   transform: translateY(-1px);
 }
 
