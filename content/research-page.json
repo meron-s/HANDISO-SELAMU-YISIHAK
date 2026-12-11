@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Research & Publications | Dr. Selamu Yisihak Handiso",
+    "description": "Research themes, verified IJERT publications, conference speaking, and independent media coverage of Dr. Selamu Yisihak Handiso."
+  },
+  "eyebrow": "Research · Publications · Media",
+  "h1Prefix": "Research &",
+  "h1Highlight": "Contributions",
+  "lead": "Advancing AI-enabled manufacturing, industrial robotics, and engineering education in the TVET sector.",
+  "themes": [
+    {
+      "title": "AI-Enabled Manufacturing Professionals",
+      "description": "Preparing TVET educators and technicians with competencies for smart, AI-assisted industrial environments."
+    },
+    {
+      "title": "Luban Workshop & EPIP Adaptation",
+      "description": "Applying project-based Engineering Practice Innovation Project (EPIP) training models across African vocational institutions."
+    },
+    {
+      "title": "Intelligent Manufacturing Implementation",
+      "description": "Translating automation, sensors, and mechatronics into practical workflows for industry and emerging enterprises."
+    },
+    {
+      "title": "TVET Leadership & Quality Systems",
+      "description": "Strengthening institutional governance, standards, and change management in technical and vocational institutes."
+    }
+  ],
+  "publications": [
+    {
+      "title": "Artificial Intelligent Manufacturing Professionals for Modern Smart Industries from TVET Sector",
+      "venue": "IJERT, Vol. 9, Issue 11 (Paper ID IJERTV9IS110155)",
+      "year": "2020",
+      "date": "28 Nov 2020",
+      "authors": "Handiso Selamu Yisihak, Yujun Cai",
+      "url": "https://www.ijert.org/artificial-intelligent-manufacturing-professionals-for-modern-smart-industries-from-technical-and-vocational-education-and-training-tvet-sector"
+    },
+    {
+      "title": "Professionals and Implementation of Artificial Intelligent Manufacturing Process in Manufacturing Industry",
+      "venue": "International Journal of Engineering Research & Technology (IJERT)",
+      "year": "2020",
+      "date": "Nov 2020",
+      "authors": "Handiso Selamu Yisihak, Yujun Cai",
+      "url": "https://www.ijert.org/professionals-and-implementation-of-artificial-intelligent-manufacturing-process-in-manufacturing-industry"
+    },
+    {
+      "title": "Artificial Intelligent Manufacturing for Modern Industry Sector",
+      "venue": "IJERT (also archived on Zenodo, 1 Nov 2020)",
+      "year": "2020",
+      "date": "Nov 2020",
+      "authors": "Handiso Selamu Yisihak",
+      "url": "https://www.ijert.org/artificial-intelligent-manufacturing-for-modern-industry-sector-tianjin-university-of-technology-and-education-school-of-mechanical-engineering-department-of-artificial-intelligent-manufacturing"
+    }
+  ],
+  "media": [
+    {
+      "outlet": "AllAfrica / Ethiopian Press Agency",
+      "date": "17 April 2025",
+      "title": "CEE CEO interview on smart manufacturing and virtual-reality training plans",
+      "url": "https://allafrica.com/stories/202504170639.html"
+    },
+    {
+      "outlet": "China Daily",
+      "date": "6 July 2023",
+      "title": "Developing nations benefit from Chinese expertise",
+      "url": "https://ningbo.chinadaily.com.cn/2023-07/06/c_900021.htm"
+    },
+    {
+      "outlet": "Africanews",
+      "date": "14 March 2023",
+      "title": "Group of young Africans attend technology training workshop in China",
+      "url": "https://africanews.com/2023/03/14/group-of-young-africans-attend-technology-training-workshop-in-china/"
+    },
+    {
+      "outlet": "China Daily Tianjin (Luban)",
+      "date": "17 August 2022",
+      "title": "Coverage of WRCC 2021 team first place and Ethiopian Luban Workshop training",
+      "url": "https://regional.chinadaily.com.cn/tianjin/lubanws/2022-08/17/c_849878.htm"
+    },
+    {
+      "outlet": "World Robot Conference",
+      "date": "16 September 2021",
+      "title": "Official 2021 World Robot Contest Championships winners report",
+      "url": "https://www.worldrobotconference.com/contest/news/2018.html"
+    }
+  ]
+}
