@@ -13,6 +13,7 @@ interface Props {
   description?: string;
   activeNav?: string;
   ogImage?: string;
+  preloadHero?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   extraJsonLd?: Record<string, unknown>[];
 }
@@ -22,6 +23,7 @@ const {
   description = 'Dr. Selamu Yisihak Handiso: Ethiopian engineering educator and robotics researcher advancing TVET, smart manufacturing and China-Africa cooperation.',
   activeNav = 'Home',
   ogImage = '/images/og-card.jpg',
+  preloadHero = false,
   breadcrumbs,
   extraJsonLd = [],
 } = Astro.props;
@@ -99,6 +101,19 @@ const jsonLdBlocks = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+
+    {
+      preloadHero && (
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          imagesrcset="/images/01-professional-profile/hero-portrait/480.avif 480w, /images/01-professional-profile/hero-portrait/768.avif 768w"
+          imagesizes="(max-width: 1024px) 440px, 440px"
+          fetchpriority="high"
+        />
+      )
+    }
 
     <title>{title}</title>
 
