@@ -1,0 +1,298 @@
+---
+import { Calendar, ChevronLeft, ChevronRight, MapPin, User, X } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import gallery from '../../content/gallery-page.json';
+---
+
+<BaseLayout title={gallery.meta.title} description={gallery.meta.description} activeNav="Gallery">
+  <!-- Hero Band -->
+  <section class="bg-hero-gradient relative overflow-hidden pb-14 pt-32 md:pt-40">
+    <div class="mx-auto max-w-canvas px-6 md:px-[62px]">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-ink-500">
+        <a href="/" class="hover:text-gold-600">Home</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span class="text-navy-900">Gallery</span>
+      </nav>
+
+      <div
+        class="inline-flex min-h-[32px] items-center rounded-[6px] border border-[#9CCBEA] bg-[#E3F1FB] px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#17509A]"
+      >
+        {gallery.eyebrow}
+      </div>
+
+      <h1 class="mt-4 font-heading text-3xl font-extrabold leading-[1.1] text-navy-900 sm:text-5xl">
+        {gallery.h1Prefix}
+        <span class="text-gold-gradient">{gallery.h1Highlight}</span>
+      </h1>
+
+      <p class="mt-3 max-w-3xl font-heading text-lg font-bold text-teal-700 sm:text-xl">
+        {gallery.lead}
+      </p>
+    </div>
+    <div class="divider-gold mt-12" aria-hidden="true"></div>
+  </section>
+
+  <!-- Filterable Photo Grid -->
+  <section class="bg-section-about py-12">
+    <div class="mx-auto max-w-canvas px-6 md:px-[62px]">
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap gap-2.5" role="group" aria-label="Filter gallery by collection">
+        {
+          gallery.filters.map((f, idx) => (
+            <button
+              type="button"
+              data-filter-btn={f.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'min-h-[38px] rounded-pill border px-4 text-xs font-semibold transition-all duration-150',
+                idx === 0
+                  ? 'border-navy-900 bg-navy-900 text-white'
+                  : 'border-sky-200 bg-white/80 text-navy-900 hover:border-blue-600',
+              ]}
+            >
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Uniform Responsive Grid -->
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          gallery.items.map((item, idx) => (
+            <button
+              type="button"
+              data-gallery-card
+              data-index={idx}
+              data-collection={item.collection}
+              data-src={`${item.basePath}/1200.jpg`}
+              data-alt={item.alt}
+              data-title={item.title}
+              data-caption={item.caption}
+              data-date={item.date}
+              data-place={item.place}
+              data-credit={item.credit}
+              class="glass-card group flex flex-col overflow-hidden rounded-[16px] text-left transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
+            >
+              <div class="h-[220px] w-full overflow-hidden bg-sky-100">
+                <picture class="block h-full w-full">
+                  <source
+                    type="image/avif"
+                    srcset={`${item.basePath}/480.avif 480w, ${item.basePath}/768.avif 768w`}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 410px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset={`${item.basePath}/480.webp 480w, ${item.basePath}/768.webp 768w`}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 410px"
+                  />
+                  <img
+                    src={`${item.basePath}/768.jpg`}
+                    alt={item.alt}
+                    width="768"
+                    height="512"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </picture>
+              </div>
+
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-blue-600">
+                    {item.collectionLabel}
+                  </span>
+                  <h2 class="mt-1 font-heading text-base font-bold text-navy-900">{item.title}</h2>
+                  <p class="mt-1.5 text-xs leading-relaxed text-ink-700">{item.caption}</p>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center gap-3 text-[11px] text-ink-500">
+                  <span>{item.date}</span>
+                  <span>&middot;</span>
+                  <span>{item.place}</span>
+                </div>
+              </div>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessible Lightbox with Keyboard & Touch Swipe -->
+  <div
+    id="page-gallery-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/85 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pg-lb-title"
+  >
+    <div id="pg-lb-panel" class="relative w-full max-w-4xl rounded-[18px] bg-white p-5 shadow-soft">
+      <button
+        type="button"
+        id="pg-lb-close"
+        class="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-sky-200 bg-white/95 text-navy-900 hover:border-gold-500"
+        aria-label="Close lightbox"
+      >
+        <X class="h-5 w-5" aria-hidden="true" />
+      </button>
+
+      <div class="overflow-hidden rounded-[12px] bg-sky-100">
+        <img id="pg-lb-img" src="" alt="" class="max-h-[68vh] w-full object-contain" />
+      </div>
+
+      <div class="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h3 id="pg-lb-title" class="font-heading text-base font-bold text-navy-900"></h3>
+          <p id="pg-lb-caption" class="mt-1 text-sm text-ink-700"></p>
+          <div class="mt-2 flex flex-wrap items-center gap-4 text-xs text-ink-500">
+            <span class="inline-flex items-center gap-1">
+              <Calendar class="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
+              <span id="pg-lb-date"></span>
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <MapPin class="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
+              <span id="pg-lb-place"></span>
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <User class="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
+              <span id="pg-lb-credit"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            id="pg-lb-prev"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-sky-200 text-navy-900 hover:border-blue-600"
+            aria-label="Previous photo"
+          >
+            <ChevronLeft class="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            id="pg-lb-next"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-sky-200 text-navy-900 hover:border-blue-600"
+            aria-label="Next photo"
+          >
+            <ChevronRight class="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]'));
+  const cards = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-card]'));
+  const modal = document.getElementById('page-gallery-lightbox');
+  const panel = document.getElementById('pg-lb-panel');
+  const imgEl = document.getElementById('pg-lb-img') as HTMLImageElement | null;
+  const titleEl = document.getElementById('pg-lb-title');
+  const captionEl = document.getElementById('pg-lb-caption');
+  const dateEl = document.getElementById('pg-lb-date');
+  const placeEl = document.getElementById('pg-lb-place');
+  const creditEl = document.getElementById('pg-lb-credit');
+  const closeBtn = document.getElementById('pg-lb-close');
+  const prevBtn = document.getElementById('pg-lb-prev');
+  const nextBtn = document.getElementById('pg-lb-next');
+
+  let visibleCards = [...cards];
+  let currentPos = 0;
+  let touchStartX = 0;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.filterBtn ?? 'all';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.classList.toggle('bg-navy-900', active);
+        b.classList.toggle('border-navy-900', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('bg-white/80', !active);
+        b.classList.toggle('border-sky-200', !active);
+        b.classList.toggle('text-navy-900', !active);
+      });
+
+      cards.forEach((card) => {
+        const show = target === 'all' || card.dataset.collection === target;
+        card.classList.toggle('hidden', !show);
+      });
+      visibleCards = cards.filter((c) => !c.classList.contains('hidden'));
+    });
+  });
+
+  const renderModal = (pos: number) => {
+    const card = visibleCards[pos];
+    if (!card || !imgEl || !titleEl || !captionEl || !dateEl || !placeEl || !creditEl) return;
+    currentPos = pos;
+    imgEl.src = card.dataset.src ?? '';
+    imgEl.alt = card.dataset.alt ?? '';
+    titleEl.textContent = card.dataset.title ?? '';
+    captionEl.textContent = card.dataset.caption ?? '';
+    dateEl.textContent = card.dataset.date ?? '';
+    placeEl.textContent = card.dataset.place ?? '';
+    creditEl.textContent = card.dataset.credit ?? '';
+  };
+
+  const openModal = (card: HTMLButtonElement) => {
+    if (!modal) return;
+    const pos = Math.max(0, visibleCards.indexOf(card));
+    renderModal(pos);
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  };
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+    visibleCards[currentPos]?.focus();
+  };
+
+  cards.forEach((card) => card.addEventListener('click', () => openModal(card)));
+  closeBtn?.addEventListener('click', closeModal);
+  prevBtn?.addEventListener('click', () =>
+    renderModal((currentPos - 1 + visibleCards.length) % visibleCards.length),
+  );
+  nextBtn?.addEventListener('click', () => renderModal((currentPos + 1) % visibleCards.length));
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  panel?.addEventListener(
+    'touchstart',
+    (e) => {
+      touchStartX = e.changedTouches[0]?.screenX ?? 0;
+    },
+    { passive: true },
+  );
+
+  panel?.addEventListener(
+    'touchend',
+    (e) => {
+      const endX = e.changedTouches[0]?.screenX ?? 0;
+      const diff = endX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) renderModal((currentPos - 1 + visibleCards.length) % visibleCards.length);
+        else renderModal((currentPos + 1) % visibleCards.length);
+      }
+    },
+    { passive: true },
+  );
+
+  window.addEventListener('keydown', (e) => {
+    if (!modal || modal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft')
+      renderModal((currentPos - 1 + visibleCards.length) % visibleCards.length);
+    if (e.key === 'ArrowRight') renderModal((currentPos + 1) % visibleCards.length);
+  });
+</script>
