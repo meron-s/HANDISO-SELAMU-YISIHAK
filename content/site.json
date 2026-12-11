@@ -1,0 +1,32 @@
+{
+  "brand": {
+    "wordmarkLine1": "Handiso Selamu",
+    "wordmarkLine2": "Yisihak",
+    "homeAriaLabel": "Dr. Selamu Yisihak Handiso — Home"
+  },
+  "nav": [
+    { "label": "Home", "href": "/", "id": "hero" },
+    { "label": "About", "href": "/#about", "id": "about" },
+    { "label": "Experience", "href": "/#expertise", "id": "expertise" },
+    { "label": "Research", "href": "/#research", "id": "research" },
+    { "label": "Achievements", "href": "/#achievements", "id": "achievements" },
+    { "label": "Impact", "href": "/#impact", "id": "impact" },
+    { "label": "Gallery", "href": "/#gallery", "id": "gallery" },
+    { "label": "Contact", "href": "/#contact", "id": "contact" }
+  ],
+  "headerCta": {
+    "label": "Let's Connect",
+    "href": "/#contact"
+  },
+  "footer": {
+    "taglineParts": ["INNOVATION", "EDUCATION", "AFRICA'S PROSPERITY"],
+    "location": "Addis Ababa, Ethiopia",
+    "socials": [
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/selamu-yisihak-0299b5111"
+      }
+    ]
+  }
+}
