@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Award, BookOpen, CheckCircle2, GraduationCap } from 'lucide-astro';
+import { ArrowRight, Award, BookOpen, CheckCircle2, Download, GraduationCap } from 'lucide-astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import aboutPage from '../../content/about-page.json';
 ---
@@ -57,6 +57,14 @@ import aboutPage from '../../content/about-page.json';
           <a href="/#research" class="btn-outline h-[42px] rounded-pill px-6 text-sm">
             <BookOpen class="h-4 w-4 text-blue-600" aria-hidden="true" />
             <span>Research &amp; Impact</span>
+          </a>
+          <a
+            href="/docs/Selamu-Yisihak-Handiso-CV.pdf"
+            download="Selamu-Yisihak-Handiso-CV.pdf"
+            class="btn-outline h-[42px] rounded-pill px-6 text-sm"
+          >
+            <Download class="h-4 w-4 text-blue-600" aria-hidden="true" />
+            <span>Download CV</span>
           </a>
         </div>
       </div>
