@@ -1,0 +1,30 @@
+{
+  "headingBold": "ACHIEVEMENTS",
+  "headingRegular": "& Highlights",
+  "items": [
+    {
+      "icon": "medal",
+      "title": "FIRST PLACE (TEAM)",
+      "subtitle": "World Robot Contest Championships (2021)",
+      "highlight": true
+    },
+    {
+      "icon": "trophy",
+      "title": "Key Teacher, Ethiopia Luban Workshop",
+      "subtitle": "EPIP Level 1 training, Tianjin (2021)",
+      "highlight": false
+    },
+    {
+      "icon": "trophy",
+      "title": "Key Publication",
+      "subtitle": "Artificial Intelligent Manufacturing Professionals for Modern Smart Industries from the TVET Sector (IJERT, 2020)",
+      "highlight": false
+    }
+  ],
+  "quote": {
+    "text": "You will practice immediately what you have learned.",
+    "attribution": "Handiso Selamu Yisihak",
+    "sourceLabel": "Africanews, March 2023",
+    "sourceUrl": "https://africanews.com/2023/03/14/group-of-young-africans-attend-technology-training-workshop-in-china/"
+  }
+}
