@@ -2,27 +2,31 @@
   "tiles": [
     {
       "id": "lab-robotics",
-      "collection": "02",
-      "caption": "Robotics & Automation Training Lab (Pending Upload)",
-      "placeholderNote": "Collection 02"
+      "collection": "Collection 02",
+      "basePath": "/images/02-teaching-and-engineering/gallery-lab",
+      "caption": "Industrial Robotics & Mechatronics Training Stations, Tianjin (2022)",
+      "alt": "Industrial automation and mechatronics training stations with an orange robot arm at a vocational skills competition hall."
     },
     {
       "id": "international-summit",
-      "collection": "06",
-      "caption": "China-Africa Collaboration & Delegation (Pending Upload)",
-      "placeholderNote": "Collection 06"
+      "collection": "Collection 06",
+      "basePath": "/images/06-international-collaboration/gallery-signing",
+      "caption": "China-Ethiopia Technical Talent Training MOU Signing, Chongqing (2024)",
+      "alt": "Signing ceremony on stage at the 2024 Equipment Manufacturing Forum in Chongqing, China."
     },
     {
-      "id": "awards-certificates",
-      "collection": "05",
-      "caption": "WRCC 2021 & EPIP Certificates Archive (Pending Upload)",
-      "placeholderNote": "Collection 04 / 05"
+      "id": "epip-launch",
+      "collection": "Collection 01",
+      "basePath": "/images/01-professional-profile/gallery-epip-launch",
+      "caption": "Ethiopian EPIP Research Center & Robotics Competition Launch, Tianjin",
+      "alt": "Dr. Selamu Yisihak Handiso speaking at the TUTE podium during the EPIP Research Center and robotics competition launch."
     },
     {
-      "id": "cee-campus",
-      "collection": "06",
-      "caption": "Center of Excellence for Engineering (Pending Upload)",
-      "placeholderNote": "Collection 06"
+      "id": "emf-ceremony",
+      "collection": "Collection 06",
+      "basePath": "/images/06-international-collaboration/gallery-emf-ceremony",
+      "caption": "International Cooperation Launch Ceremony, EMF Chongqing (2024)",
+      "alt": "Dr. Selamu Yisihak Handiso and international delegates launching a cooperation initiative on stage in Chongqing."
     }
   ],
   "cta": {
