@@ -1,0 +1,282 @@
+---
+import { Award, CheckCircle2, Clock, ExternalLink, Eye, Medal, X } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import data from '../../content/achievements-page.json';
+---
+
+<BaseLayout title={data.meta.title} description={data.meta.description} activeNav="Achievements">
+  <!-- Hero Band -->
+  <section class="bg-hero-gradient relative overflow-hidden pb-14 pt-32 md:pt-40">
+    <div class="mx-auto max-w-canvas px-6 md:px-[62px]">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-ink-500">
+        <a href="/" class="hover:text-gold-600">Home</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span class="text-navy-900">Achievements</span>
+      </nav>
+
+      <div
+        class="inline-flex min-h-[32px] items-center rounded-[6px] border border-[#9CCBEA] bg-[#E3F1FB] px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#17509A]"
+      >
+        {data.eyebrow}
+      </div>
+
+      <h1 class="mt-4 font-heading text-3xl font-extrabold leading-[1.1] text-navy-900 sm:text-5xl">
+        {data.h1Prefix}
+        <span class="text-gold-gradient">{data.h1Highlight}</span>
+      </h1>
+
+      <p class="mt-3 max-w-3xl font-heading text-lg font-bold text-teal-700 sm:text-xl">
+        {data.lead}
+      </p>
+    </div>
+    <div class="divider-gold mt-12" aria-hidden="true"></div>
+  </section>
+
+  <!-- Featured Award (WRCC 2021) -->
+  <section class="bg-section-about py-14">
+    <div class="mx-auto max-w-canvas px-6 md:px-[62px]">
+      <div class="flex items-center gap-3">
+        <Medal class="h-6 w-6 text-gold-500" aria-hidden="true" />
+        <h2 class="font-heading text-2xl font-extrabold uppercase text-navy-900">
+          Verified <span class="text-gold-500">Awards</span>
+        </h2>
+      </div>
+
+      <article
+        class="bg-achievements-gold mt-6 grid grid-cols-1 overflow-hidden rounded-[18px] lg:grid-cols-[1fr_440px]"
+      >
+        <div class="p-7 sm:p-9">
+          <span
+            class="inline-flex items-center gap-1.5 rounded-pill bg-white/80 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-[#B77900]"
+          >
+            <Award class="h-3.5 w-3.5" aria-hidden="true" />
+            {data.featuredAward.badge}
+          </span>
+          <h3 class="mt-3 font-heading text-2xl font-extrabold text-navy-900">
+            {data.featuredAward.title}
+          </h3>
+          <p class="mt-1 text-sm font-semibold text-teal-700">{data.featuredAward.discipline}</p>
+          <p class="mt-1 text-xs font-medium text-ink-500">{data.featuredAward.date}</p>
+          <p class="mt-4 text-[15px] leading-relaxed text-ink-700">
+            {data.featuredAward.description}
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            {
+              data.featuredAward.links.map((link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-blue h-[38px] px-5 text-xs"
+                >
+                  <span>{link.label}</span>
+                  <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="h-full min-h-[260px] bg-sky-100">
+          <picture class="block h-full w-full">
+            <source
+              type="image/avif"
+              srcset={`${data.featuredAward.basePath}/480.avif 480w, ${data.featuredAward.basePath}/768.avif 768w`}
+              sizes="(max-width: 1024px) 100vw, 440px"
+            />
+            <source
+              type="image/webp"
+              srcset={`${data.featuredAward.basePath}/480.webp 480w, ${data.featuredAward.basePath}/768.webp 768w`}
+              sizes="(max-width: 1024px) 100vw, 440px"
+            />
+            <img
+              src={`${data.featuredAward.basePath}/768.jpg`}
+              alt={data.featuredAward.alt}
+              width="768"
+              height="355"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </picture>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Verified Certificates Viewer -->
+  <section class="border-t border-sky-200/70 bg-white/75 py-14">
+    <div class="mx-auto max-w-canvas px-6 md:px-[62px]">
+      <h2 class="font-heading text-2xl font-bold text-navy-900">Certificates &amp; Credentials</h2>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          data.certificates.map((cert) => (
+            <article class="glass-card flex flex-col overflow-hidden rounded-[18px]">
+              <div class="h-[240px] w-full overflow-hidden bg-sky-100">
+                <picture class="block h-full w-full">
+                  <source
+                    type="image/avif"
+                    srcset={`${cert.basePath}/480.avif 480w, ${cert.basePath}/768.avif 768w`}
+                    sizes="(max-width: 768px) 100vw, 600px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset={`${cert.basePath}/480.webp 480w, ${cert.basePath}/768.webp 768w`}
+                    sizes="(max-width: 768px) 100vw, 600px"
+                  />
+                  <img
+                    src={`${cert.basePath}/768.jpg`}
+                    alt={cert.alt}
+                    width="768"
+                    height="540"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover"
+                  />
+                </picture>
+              </div>
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-blue-600">{cert.date}</span>
+                    <span class="inline-flex items-center gap-1 rounded-pill bg-[#E3F1FB] px-3 py-0.5 text-[11px] font-semibold text-[#17509A]">
+                      <CheckCircle2 class="h-3 w-3" aria-hidden="true" />
+                      {cert.credentialInfo}
+                    </span>
+                  </div>
+                  <h3 class="mt-2 font-heading text-lg font-bold text-navy-900">{cert.title}</h3>
+                  <p class="mt-1 text-sm text-ink-500">{cert.issuer}</p>
+                </div>
+
+                <div class="mt-5">
+                  <button
+                    type="button"
+                    data-cert-trigger
+                    data-cert-src={`${cert.basePath}/1200.jpg`}
+                    data-cert-alt={cert.alt}
+                    data-cert-title={cert.title}
+                    data-cert-issuer={`${cert.issuer} · ${cert.date}`}
+                    class="btn-outline h-[38px] rounded-pill px-5 text-xs"
+                  >
+                    <Eye class="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
+                    <span>View Certificate</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- EPIP 139-Hour Training Breakdown -->
+  <section class="border-t border-sky-200/70 bg-gradient-to-b from-[#F4FAFE] to-[#EAF5FC] py-14">
+    <div class="mx-auto max-w-canvas px-6 md:px-[62px]">
+      <div class="glass-card rounded-[18px] p-7 sm:p-9">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.06em] text-blue-600">
+              {data.epipTraining.date}
+            </span>
+            <h2 class="mt-1 font-heading text-xl font-bold text-navy-900 sm:text-2xl">
+              {data.epipTraining.title}
+            </h2>
+            <p class="mt-1 text-sm text-ink-500">{data.epipTraining.issuer}</p>
+          </div>
+          <span
+            class="inline-flex items-center gap-1.5 rounded-pill bg-gold-100 px-4 py-1.5 text-xs font-bold text-[#7A4E00]"
+          >
+            <Clock class="h-4 w-4 text-gold-600" aria-hidden="true" />
+            {data.epipTraining.totalHours}
+          </span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            data.epipTraining.modules.map((mod) => (
+              <div class="flex items-center justify-between rounded-[12px] border border-sky-200 bg-white/80 px-4 py-3">
+                <span class="text-sm font-semibold text-navy-900">{mod.name}</span>
+                <span class="rounded-pill bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-blue-600">
+                  {mod.hours}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificate Viewer Lightbox -->
+  <div
+    id="cert-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/85 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cert-modal-title"
+  >
+    <div class="relative w-full max-w-3xl rounded-[18px] bg-white p-5 shadow-soft">
+      <button
+        type="button"
+        id="cert-modal-close"
+        class="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-sky-200 bg-white/95 text-navy-900 hover:border-gold-500"
+        aria-label="Close certificate viewer"
+      >
+        <X class="h-5 w-5" aria-hidden="true" />
+      </button>
+
+      <div class="overflow-hidden rounded-[12px] bg-sky-100">
+        <img id="cert-modal-img" src="" alt="" class="max-h-[72vh] w-full object-contain" />
+      </div>
+
+      <div class="mt-4">
+        <h3 id="cert-modal-title" class="font-heading text-base font-bold text-navy-900"></h3>
+        <p id="cert-modal-issuer" class="mt-0.5 text-xs text-ink-500"></p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const triggers = document.querySelectorAll<HTMLButtonElement>('[data-cert-trigger]');
+  const modal = document.getElementById('cert-lightbox');
+  const modalImg = document.getElementById('cert-modal-img') as HTMLImageElement | null;
+  const modalTitle = document.getElementById('cert-modal-title');
+  const modalIssuer = document.getElementById('cert-modal-issuer');
+  const closeBtn = document.getElementById('cert-modal-close');
+  let lastTrigger: HTMLButtonElement | null = null;
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+    lastTrigger?.focus();
+  };
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!modal || !modalImg || !modalTitle || !modalIssuer) return;
+      lastTrigger = btn;
+      modalImg.src = btn.dataset.certSrc ?? '';
+      modalImg.alt = btn.dataset.certAlt ?? '';
+      modalTitle.textContent = btn.dataset.certTitle ?? '';
+      modalIssuer.textContent = btn.dataset.certIssuer ?? '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+  });
+</script>
