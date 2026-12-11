@@ -1,0 +1,34 @@
+{
+  "headingPrefix": "ABOUT",
+  "headingHighlight": "ME",
+  "paragraphs": [
+    "I am Dr. Selamu Yisihak Handiso, an Ethiopian engineering educator, TVET leader, and robotics researcher. A Ph.D. graduate of Tianjin University of Technology and Education (TUTE), I focus on intelligent manufacturing, industrial robotics, and technical and vocational education.",
+    "My mission is to advance skills, promote innovation, and contribute to Africa's industrial growth through education, research and technology."
+  ],
+  "cta": {
+    "label": "Learn More",
+    "href": "/#expertise"
+  },
+  "infoRows": [
+    {
+      "icon": "graduation-cap",
+      "title": "Ph.D.",
+      "subtitle": "Tianjin University of Technology and Education"
+    },
+    {
+      "icon": "briefcase",
+      "title": "CEO",
+      "subtitle": "Center of Excellence for Engineering (CEE)"
+    },
+    {
+      "icon": "map-pin",
+      "title": "Addis Ababa, Ethiopia",
+      "subtitle": "Global Partnerships"
+    },
+    {
+      "icon": "star",
+      "title": "17+ Years",
+      "subtitle": "of Professional Experience"
+    }
+  ]
+}
