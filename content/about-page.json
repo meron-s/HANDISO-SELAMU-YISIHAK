@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "title": "About | Dr. Selamu Yisihak Handiso",
+    "description": "Biography, values, education, and credentials of Dr. Selamu Yisihak Handiso — engineering educator, robotics researcher, and TVET leader in Addis Ababa."
+  },
+  "eyebrow": "Biography · Education · Values",
+  "h1Prefix": "About",
+  "h1Highlight": "Dr. Selamu Yisihak Handiso",
+  "alsoPublishedAs": "Also published as: Handiso Selamu Yisihak · 韩士兰 (Hán Shìlán)",
+  "lead": "Connecting advanced manufacturing technology and industrial robotics with practical vocational education across Ethiopia and Africa.",
+  "bioParagraphs": [
+    "Dr. Selamu Yisihak Handiso is an Ethiopian engineering educator, robotics researcher, and institutional leader working at the intersection of technical and vocational education and training (TVET), intelligent manufacturing, and China–Africa skills cooperation.",
+    "In 2019, he joined Tianjin University of Technology and Education (TUTE) in China for doctoral training in intelligent manufacturing and industrial robotics. During his time in Tianjin, he completed the 139-hour Standardized and Advanced EPIP Training Program (Level 1) for Key Teachers of the Ethiopian Luban Workshop in July 2021.",
+    "Later in 2021, he was part of the TUTE team that won first place in the Industrial Robot Engineering Application and Innovation discipline at the World Robot Contest Championships (WRCC) in Beijing.",
+    "Back in Ethiopia, Dr. Selamu serves as Chief Executive Officer of the Center of Excellence for Engineering (CEE) at the Federal TVET Institute in Addis Ababa, advancing plans for smart manufacturing, virtual-reality-enabled training, and modern industrial skills.",
+    "As a researcher, he has authored peer-reviewed publications on AI-enabled manufacturing professionals and smart industry implementation in the TVET sector. His guiding aim is to help Ethiopia and East Africa build a skilled workforce that powers sustainable industrial growth."
+  ],
+  "values": [
+    {
+      "title": "Practical Learning",
+      "description": "Hands-on engineering practice where learners immediately apply technical concepts on real industrial systems."
+    },
+    {
+      "title": "International Partnership",
+      "description": "Turning China–Africa and institutional cooperation into durable local training capacity."
+    },
+    {
+      "title": "Quality & Standards",
+      "description": "Grounding vocational education and lab capability in structured standards and measurable outcomes."
+    },
+    {
+      "title": "Inclusive Skills",
+      "description": "Expanding access to robotics, automation, and smart manufacturing skills for emerging talent."
+    },
+    {
+      "title": "Evidence Over Hype",
+      "description": "Prioritizing documented results, verified research, and accountable institutional leadership."
+    }
+  ],
+  "education": [
+    {
+      "period": "2019 – 2023",
+      "credential": "Doctoral Training (Ph.D.)",
+      "field": "Intelligent Manufacturing & Industrial Robotics",
+      "institution": "Tianjin University of Technology and Education (TUTE), China",
+      "badge": "Verified Enrollment"
+    },
+    {
+      "period": "March – July 2021",
+      "credential": "EPIP Level 1 Key-Teacher Certification (139 Hours)",
+      "field": "Sensors, Mechatronics, Industrial Control, Industrial Robotics & EPIP Methodology",
+      "institution": "Tianjin University of Technology and Education (Certificate No. TUTE2021001)",
+      "badge": "Verified Certificate"
+    }
+  ]
+}
