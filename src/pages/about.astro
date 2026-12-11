@@ -4,7 +4,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import aboutPage from '../../content/about-page.json';
 ---
 
-<BaseLayout title={aboutPage.meta.title} description={aboutPage.meta.description} activeNav="About">
+<BaseLayout
+  title={aboutPage.meta.title}
+  description={aboutPage.meta.description}
+  activeNav="About"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'About', url: '/about' },
+  ]}
+>
   <!-- Hero Band -->
   <section class="bg-hero-gradient relative overflow-hidden pb-14 pt-32 md:pt-40">
     <div class="mx-auto max-w-canvas px-6 md:px-[62px]">

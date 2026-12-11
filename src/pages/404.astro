@@ -1,0 +1,36 @@
+---
+import { ArrowLeft } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | Dr. Selamu Yisihak Handiso"
+  description="The requested page could not be found."
+  activeNav=""
+>
+  <section class="bg-hero-gradient flex min-h-[70vh] items-center pb-16 pt-32">
+    <div class="mx-auto max-w-canvas px-6 text-center md:px-[62px]">
+      <span
+        class="inline-flex items-center rounded-[6px] border border-[#9CCBEA] bg-[#E3F1FB] px-4 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#17509A]"
+      >
+        Error 404
+      </span>
+      <h1 class="mt-4 font-heading text-4xl font-extrabold text-navy-900 sm:text-5xl">
+        Page Not <span class="text-gold-gradient">Found</span>
+      </h1>
+      <p class="mx-auto mt-3 max-w-md text-base text-ink-700">
+        The page you requested does not exist or has moved. You can return to the home page or
+        explore the sections below.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-4">
+        <a href="/" class="btn-gold h-[44px] rounded-pill px-6 text-sm">
+          <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          <span>Return Home</span>
+        </a>
+        <a href="/contact" class="btn-outline h-[44px] rounded-pill px-6 text-sm">
+          <span>Contact</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

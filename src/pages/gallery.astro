@@ -4,7 +4,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import gallery from '../../content/gallery-page.json';
 ---
 
-<BaseLayout title={gallery.meta.title} description={gallery.meta.description} activeNav="Gallery">
+<BaseLayout
+  title={gallery.meta.title}
+  description={gallery.meta.description}
+  activeNav="Gallery"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Gallery', url: '/gallery' },
+  ]}
+>
   <!-- Hero Band -->
   <section class="bg-hero-gradient relative overflow-hidden pb-14 pt-32 md:pt-40">
     <div class="mx-auto max-w-canvas px-6 md:px-[62px]">

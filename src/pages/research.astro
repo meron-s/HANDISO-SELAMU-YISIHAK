@@ -2,12 +2,33 @@
 import { BookOpen, CheckCircle2, ExternalLink, Newspaper, Search } from 'lucide-astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import research from '../../content/research-page.json';
+const scholarlySchemas = research.publications.map((pub) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: pub.title,
+  datePublished: pub.year,
+  author: {
+    '@type': 'Person',
+    name: 'Handiso Selamu Yisihak',
+    alternateName: ['Selamu Yisihak Handiso', '韩士兰'],
+  },
+  isPartOf: {
+    '@type': 'Periodical',
+    name: pub.venue,
+  },
+  url: pub.url,
+}));
 ---
 
 <BaseLayout
   title={research.meta.title}
   description={research.meta.description}
   activeNav="Research"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Research', url: '/research' },
+  ]}
+  extraJsonLd={scholarlySchemas}
 >
   <!-- Hero Band -->
   <section class="bg-hero-gradient relative overflow-hidden pb-14 pt-32 md:pt-40">

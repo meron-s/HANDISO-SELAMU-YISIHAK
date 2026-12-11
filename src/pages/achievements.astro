@@ -4,7 +4,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import data from '../../content/achievements-page.json';
 ---
 
-<BaseLayout title={data.meta.title} description={data.meta.description} activeNav="Achievements">
+<BaseLayout
+  title={data.meta.title}
+  description={data.meta.description}
+  activeNav="Achievements"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Achievements', url: '/achievements' },
+  ]}
+>
   <!-- Hero Band -->
   <section class="bg-hero-gradient relative overflow-hidden pb-14 pt-32 md:pt-40">
     <div class="mx-auto max-w-canvas px-6 md:px-[62px]">
