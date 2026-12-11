@@ -1,0 +1,34 @@
+# dependencies and build
+node_modules/
+dist/
+.astro/
+.next/
+.output/
+coverage/
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# private and raw assets
+assets-source/
+assets-processed/_tmp/
+**/_private/
+*.psd
+*.ai
+*.zip
+*.heic
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# reports
+lighthouse-report/
+visual-diff/
