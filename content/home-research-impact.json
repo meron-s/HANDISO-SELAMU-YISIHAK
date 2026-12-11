@@ -1,0 +1,16 @@
+{
+  "research": {
+    "id": "research",
+    "title": "Research & Contributions",
+    "description": "Research on AI-enabled manufacturing professionals, intelligent manufacturing in small enterprises, and leadership in TVET institutions.",
+    "ctaLabel": "Explore My Research",
+    "ctaHref": "/#research"
+  },
+  "impact": {
+    "id": "impact",
+    "title": "China-Africa Impact",
+    "description": "Supporting skills cooperation between China and Africa through the Ethiopia Luban Workshop and EPIP training, and leading engineering excellence work in Addis Ababa.",
+    "ctaLabel": "Learn More",
+    "ctaHref": "/#impact"
+  }
+}
