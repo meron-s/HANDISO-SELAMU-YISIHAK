@@ -1,0 +1,35 @@
+{
+  "chip": "PH.D. • ROBOTICS ENGINEER • EDUCATOR • RESEARCHER",
+  "headingLine1": "HANDISO SELAMU",
+  "headingLine2": "YISIHAK",
+  "subhead": "Advancing Robotics, Intelligent Manufacturing & TVET for a Skilled Africa",
+  "paragraph": "Ph.D. researcher in intelligent manufacturing and robotics, and a passionate educator with 17+ years in technical and vocational education and training.",
+  "primaryCta": {
+    "label": "About Me",
+    "href": "/#about"
+  },
+  "secondaryCta": {
+    "label": "Download CV",
+    "href": "/#about"
+  },
+  "quoteCard": {
+    "text": "Bridging Knowledge and Innovation for a Better Tomorrow"
+  },
+  "stats": [
+    {
+      "icon": "calendar",
+      "title": "17+ Years",
+      "subtitle": "in Education & Training"
+    },
+    {
+      "icon": "medal",
+      "title": "WRCC 2021",
+      "subtitle": "First Place (Team)"
+    },
+    {
+      "icon": "briefcase",
+      "title": "CEO",
+      "subtitle": "Center of Excellence for Engineering"
+    }
+  ]
+}
