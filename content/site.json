@@ -12,11 +12,11 @@
     { "label": "Achievements", "href": "/achievements", "id": "achievements" },
     { "label": "Impact", "href": "/impact", "id": "impact" },
     { "label": "Gallery", "href": "/gallery", "id": "gallery" },
-    { "label": "Contact", "href": "/#contact", "id": "contact" }
+    { "label": "Contact", "href": "/contact", "id": "contact" }
   ],
   "headerCta": {
     "label": "Let's Connect",
-    "href": "/#contact"
+    "href": "/contact"
   },
   "footer": {
     "taglineParts": ["INNOVATION", "EDUCATION", "AFRICA'S PROSPERITY"],

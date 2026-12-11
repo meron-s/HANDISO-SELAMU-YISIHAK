@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "Contact | Dr. Selamu Yisihak Handiso",
+    "description": "Get in touch with Dr. Selamu Yisihak Handiso for TVET partnerships, robotics research, speaking invitations, and media enquiries."
+  },
+  "eyebrow": "Partnerships · Research · Speaking",
+  "h1Prefix": "Let's",
+  "h1Highlight": "Connect",
+  "lead": "Open to institutional partnerships, intelligent manufacturing research, and conference speaking invitations.",
+  "email": "selamu.yisihak@ftveti.edu.et",
+  "location": "Addis Ababa, Ethiopia",
+  "linkedin": "https://www.linkedin.com/in/selamu-yisihak-0299b5111",
+  "enquiryTypes": ["Partnership", "Speaking", "Research", "Media", "Other"],
+  "speakerTopics": [
+    "Training the trainers: Luban Workshop and EPIP lessons for Africa",
+    "AI and intelligent manufacturing skills in the TVET sector",
+    "Robotics education: from classroom to world championship",
+    "China–Africa cooperation in skills development",
+    "Building a Center of Excellence: governance, partnerships and quality"
+  ]
+}
