@@ -1,0 +1,95 @@
+---
+import { ArrowRight, Briefcase, GraduationCap, MapPin, Star } from 'lucide-astro';
+import about from '../../../content/home-about.json';
+import AboutCircuitSvg from './AboutCircuitSvg.astro';
+import AboutPhotoPlaceholder from './AboutPhotoPlaceholder.astro';
+---
+
+<section
+  id="about"
+  class="bg-section-about relative overflow-hidden py-14 lg:py-[48px] xl:min-h-[414px]"
+>
+  <!-- Faint circuit-trace patterns on left/top -->
+  <AboutCircuitSvg
+    class="pointer-events-none absolute left-0 top-0 w-[340px] opacity-90"
+    aria-hidden="true"
+  />
+
+  <div
+    class="relative z-10 mx-auto grid max-w-canvas grid-cols-1 items-center gap-10 px-6 md:px-[62px] lg:grid-cols-[360px_1fr] xl:grid-cols-[383px_1fr_361px] xl:gap-9"
+  >
+    <!-- Left: Tilted photo frame with neon-blue offset outline -->
+    <div class="relative mx-auto w-full max-w-[383px] pt-3 lg:mx-0">
+      <!-- Offset neon-blue outline behind frame -->
+      <div
+        class="pointer-events-none absolute inset-0 -translate-x-3.5 -translate-y-3.5 -rotate-3 rounded-[24px] border-2 border-blue-400 shadow-[0_0_18px_rgba(91,182,230,0.45)]"
+        aria-hidden="true"
+      >
+        <span
+          class="absolute -left-1.5 -top-1.5 h-3 w-3 rounded-full bg-blue-400 shadow-[0_0_8px_#5BB6E6]"
+        ></span>
+        <span
+          class="absolute -bottom-1.5 -right-1.5 h-3 w-3 rounded-full bg-blue-400 shadow-[0_0_8px_#5BB6E6]"
+        ></span>
+      </div>
+
+      <!-- Main tilted frame -->
+      <div
+        class="relative h-[300px] w-full -rotate-3 overflow-hidden rounded-[24px] border-[6px] border-white shadow-soft sm:h-[340px]"
+      >
+        <AboutPhotoPlaceholder />
+      </div>
+    </div>
+
+    <!-- Middle: Bio text + Learn More button -->
+    <div class="max-w-[520px]">
+      <h2
+        class="font-heading text-[26px] font-extrabold uppercase leading-[1.1] text-navy-900 sm:text-[30px]"
+      >
+        {about.headingPrefix}
+        <span class="text-gold-500">{about.headingHighlight}</span>
+      </h2>
+
+      <div class="mt-4 space-y-4 text-[15.5px] leading-[1.6] text-ink-700">
+        {about.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+
+      <div class="mt-6">
+        <a
+          href={about.cta.href}
+          class="btn-outline h-[40px] w-[176px] rounded-pill border-[#9FB4CC] text-[14px]"
+        >
+          <span>{about.cta.label}</span>
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Glass info card (4 verified/approved rows; Associate Professor hidden until confirmed) -->
+    <aside
+      class="glass-card w-full rounded-[16px] px-5 py-2 lg:col-span-2 xl:col-span-1"
+      aria-label="Key credentials and role summary"
+    >
+      <ul class="divide-y divide-[#D5E3EF]/80">
+        {
+          about.infoRows.map((row) => (
+            <li class="flex items-start gap-3.5 rounded-lg px-2 py-3.5 transition-colors duration-150 hover:bg-[#F2F8FD]/70">
+              <div class="mt-0.5 shrink-0" aria-hidden="true">
+                {row.icon === 'graduation-cap' && <GraduationCap class="h-5 w-5 text-navy-900" />}
+                {row.icon === 'briefcase' && <Briefcase class="h-5 w-5 text-navy-900" />}
+                {row.icon === 'map-pin' && <MapPin class="h-5 w-5 text-navy-900" />}
+                {row.icon === 'star' && <Star class="h-5 w-5 fill-gold-500 text-gold-500" />}
+              </div>
+              <div class="min-w-0">
+                <div class="font-heading text-[15px] font-bold leading-snug text-navy-900">
+                  {row.title}
+                </div>
+                <div class="text-[13.5px] leading-snug text-ink-500">{row.subtitle}</div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</section>

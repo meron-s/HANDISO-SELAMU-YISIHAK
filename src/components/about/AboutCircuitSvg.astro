@@ -1,0 +1,28 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 380 340"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  aria-hidden="true"
+>
+  <g stroke="#5BB6E6" stroke-width="1.4" opacity="0.28">
+    <path d="M0 44H120L154 78H250"></path>
+    <path d="M0 78H86L114 106H210"></path>
+    <path d="M0 246H92L126 212H230"></path>
+    <path d="M0 282H64L96 250H182"></path>
+    <path d="M44 0V68L72 96V165"></path>
+    <circle cx="250" cy="78" r="4" fill="#5BB6E6"></circle>
+    <circle cx="210" cy="106" r="3.5" fill="#5BB6E6"></circle>
+    <circle cx="230" cy="212" r="4" fill="#5BB6E6"></circle>
+    <circle cx="182" cy="250" r="3.5" fill="#5BB6E6"></circle>
+    <circle cx="72" cy="165" r="3.5" fill="#5BB6E6"></circle>
+  </g>
+</svg>
