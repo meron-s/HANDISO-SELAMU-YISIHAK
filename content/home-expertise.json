@@ -5,31 +5,31 @@
       "id": "robotics",
       "icon": "robot-arm",
       "label": "Robotics & Mechatronics",
-      "href": "/#achievements"
+      "href": "/experience#expertise"
     },
     {
       "id": "manufacturing",
       "icon": "gear",
       "label": "Intelligent Manufacturing",
-      "href": "/#research"
+      "href": "/experience#expertise"
     },
     {
       "id": "cax",
       "icon": "cax-monitor",
       "label": "Computer-Aided Technologies (CAx)",
-      "href": "/#research"
+      "href": "/experience#expertise"
     },
     {
       "id": "ai",
       "icon": "ai-chip",
       "label": "AI & Automation",
-      "href": "/#research"
+      "href": "/experience#expertise"
     },
     {
       "id": "tvet",
       "icon": "tvet-monitor",
       "label": "TVET & Skills Development",
-      "href": "/#impact"
+      "href": "/experience#expertise"
     }
   ]
 }

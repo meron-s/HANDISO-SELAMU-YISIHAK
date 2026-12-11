@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "title": "Experience | Dr. Selamu Yisihak Handiso",
+    "description": "Verified career timeline, teaching and engineering practice, and six expertise pillars of Dr. Selamu Yisihak Handiso."
+  },
+  "eyebrow": "Career · Teaching · Expertise",
+  "h1Prefix": "Experience &",
+  "h1Highlight": "Engineering Practice",
+  "lead": "Connecting industrial robotics, smart manufacturing, and TVET institutional leadership from Tianjin to Addis Ababa.",
+  "timeline": [
+    {
+      "period": "2023 – Present (Verified April 2025)",
+      "role": "Chief Executive Officer, Center of Excellence for Engineering (CEE)",
+      "organization": "Federal TVET Institute, Addis Ababa, Ethiopia",
+      "summary": "Leading engineering excellence initiatives, advancing plans for a smart manufacturing unit, virtual-reality-enabled training, and modern industrial skills.",
+      "evidence": "AllAfrica / Ethiopian Press Agency (April 2025)"
+    },
+    {
+      "period": "March – July 2021",
+      "role": "EPIP Level 1 Key Teacher & Trainer",
+      "organization": "Ethiopia Luban Workshop · Tianjin University of Technology and Education (TUTE)",
+      "summary": "Completed the 139-hour Standardized and Advanced EPIP Training Program covering sensors, mechatronics, industrial control, industrial robotics, and EPIP methodology.",
+      "evidence": "Certificate No. TUTE2021001"
+    },
+    {
+      "period": "2019 – 2023",
+      "role": "Doctoral Researcher in Intelligent Manufacturing & Industrial Robotics",
+      "organization": "Tianjin University of Technology and Education (TUTE), China",
+      "summary": "Conducted doctoral research on AI-enabled manufacturing, industrial robot engineering applications, and TVET workforce development; part of the 2021 WRCC first-place team.",
+      "evidence": "China Daily (2022, 2023) & WRCC 2021 Certificate"
+    }
+  ],
+  "teaching": [
+    {
+      "title": "Industrial Robot Programming & Teach-Pendant Training",
+      "context": "Industrial Robotics & Equipment Manufacturing Training",
+      "role": "Hands-on Trainer & Team Lead",
+      "period": "2021 – 2022",
+      "basePath": "/images/02-teaching-and-engineering/teaching-robot-pendant",
+      "alt": "Dr. Selamu Yisihak Handiso guiding a trainee with a yellow robot teach pendant beside an industrial robot cell.",
+      "outcome": "Practical training in robot kinematics, path programming, and automated pick-and-place cell operation."
+    },
+    {
+      "title": "Smart Manufacturing & Mechatronics Workstations",
+      "context": "Competition & Lab Automation Systems",
+      "role": "Robotics Engineer & Referee",
+      "period": "2022",
+      "basePath": "/images/02-teaching-and-engineering/teaching-equipment-cell",
+      "alt": "Dr. Selamu Yisihak Handiso operating a smart manufacturing and robotics workstation in an equipment competition hall.",
+      "outcome": "Integration of PLC control, sensors, and additive/machining systems for industry-ready technical education."
+    },
+    {
+      "title": "EPIP Level 1 Key-Teacher Program (139 Hours)",
+      "context": "Ethiopian Luban Workshop Preparation · TUTE, Tianjin",
+      "role": "Certified Key Teacher",
+      "period": "March – July 2021",
+      "basePath": "/images/02-teaching-and-engineering/gallery-lab",
+      "alt": "Industrial automation and mechatronics training stations with an orange robot arm in a technical skills hall.",
+      "outcome": "Modules completed: Sensor Technology (20 h), Mechatronics (23 h), Industrial Control (30 h), Industrial Robot Technology (50 h), EPIP Methodology (6 h), Assessment (10 h)."
+    }
+  ],
+  "pillars": [
+    {
+      "title": "TVET & Engineering Education",
+      "description": "Curriculum design, teacher training, education policy, Luban Workshop training systems, and the Engineering Practice Innovation Project (EPIP) teaching model."
+    },
+    {
+      "title": "Smart / AI-Enabled Manufacturing",
+      "description": "Intelligent manufacturing systems, Industry 4.0 workflows, mold-flow analysis, 3D printing, high-speed machining, and modern processing techniques."
+    },
+    {
+      "title": "Industrial Robotics & Automation",
+      "description": "Industrial robot technology, PLC control, sensor integration, mechatronics, and automated production cell engineering."
+    },
+    {
+      "title": "Computer-Aided Technologies (CAx)",
+      "description": "CAD, CAE, CAM, CAPP, NC/CNC programming, slicing technology, and Computer-Integrated Manufacturing Systems (CIMS)."
+    },
+    {
+      "title": "Institutional Leadership & Project Management",
+      "description": "Institutional planning, budgeting, quality management training (ISO 9001), performance measurement, and international partnerships."
+    },
+    {
+      "title": "Scholarly Service",
+      "description": "Academic publishing on AI-enabled manufacturing and TVET, conference speaking, and bilingual technical translation."
+    }
+  ]
+}

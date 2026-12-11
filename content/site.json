@@ -7,7 +7,7 @@
   "nav": [
     { "label": "Home", "href": "/", "id": "hero" },
     { "label": "About", "href": "/about", "id": "about" },
-    { "label": "Experience", "href": "/#expertise", "id": "expertise" },
+    { "label": "Experience", "href": "/experience", "id": "expertise" },
     { "label": "Research", "href": "/#research", "id": "research" },
     { "label": "Achievements", "href": "/#achievements", "id": "achievements" },
     { "label": "Impact", "href": "/#impact", "id": "impact" },
