@@ -1,0 +1,35 @@
+{
+  "tiles": [
+    {
+      "id": "lab-robotics",
+      "collection": "02",
+      "caption": "Robotics & Automation Training Lab (Pending Upload)",
+      "placeholderNote": "Collection 02"
+    },
+    {
+      "id": "international-summit",
+      "collection": "06",
+      "caption": "China-Africa Collaboration & Delegation (Pending Upload)",
+      "placeholderNote": "Collection 06"
+    },
+    {
+      "id": "awards-certificates",
+      "collection": "05",
+      "caption": "WRCC 2021 & EPIP Certificates Archive (Pending Upload)",
+      "placeholderNote": "Collection 04 / 05"
+    },
+    {
+      "id": "cee-campus",
+      "collection": "06",
+      "caption": "Center of Excellence for Engineering (Pending Upload)",
+      "placeholderNote": "Collection 06"
+    }
+  ],
+  "cta": {
+    "id": "contact",
+    "title": "Let's Work Together",
+    "description": "For education, innovation, and sustainable development.",
+    "buttonLabel": "Contact Me",
+    "buttonHref": "/#contact"
+  }
+}
