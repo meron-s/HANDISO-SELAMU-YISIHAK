@@ -1,0 +1,78 @@
+{
+  "versionDate": "December 2026",
+  "header": {
+    "name": "Dr. Selamu Yisihak Handiso",
+    "variants": "Also published as: Handiso Selamu Yisihak · 韩士兰 (Hán Shìlán)",
+    "subtitle": "Engineering Educator · Robotics Researcher · TVET Leader",
+    "location": "Addis Ababa, Ethiopia",
+    "email": "selamu.yisihak@ftveti.edu.et",
+    "linkedin": "https://www.linkedin.com/in/selamu-yisihak-0299b5111"
+  },
+  "profile": "Ethiopian engineering educator, robotics researcher, and institutional leader specializing in intelligent manufacturing, industrial robotics, and technical and vocational education and training (TVET). A Tianjin University of Technology and Education (TUTE) doctoral graduate and key trainer for the Ethiopia Luban Workshop and EPIP model, he earned team first place at the 2021 World Robot Contest Championships and leads engineering excellence initiatives in Addis Ababa.",
+  "experience": [
+    {
+      "period": "2023 – Present (Verified April 2025)",
+      "role": "Chief Executive Officer, Center of Excellence for Engineering (CEE)",
+      "org": "Federal TVET Institute, Addis Ababa, Ethiopia",
+      "detail": "Advancing smart manufacturing capability, virtual-reality-enabled training, and modern industrial skills."
+    },
+    {
+      "period": "October 2021 – August 2023",
+      "role": "International Exchange Researcher & Robot R&D Engineer",
+      "org": "Tianjin Bono Intelligent Robot Technology Co., Ltd., China",
+      "detail": "Applied research and engineering development on industrial robot systems and educational training platforms."
+    },
+    {
+      "period": "March – July 2021",
+      "role": "EPIP Level 1 Key Teacher & Trainer",
+      "org": "Ethiopia Luban Workshop · TUTE, Tianjin, China",
+      "detail": "Completed 139-hour standardized EPIP key-teacher training across sensors, mechatronics, industrial control, and industrial robotics."
+    },
+    {
+      "period": "2019 – 2023",
+      "role": "Doctoral Researcher in Intelligent Manufacturing & Industrial Robotics",
+      "org": "Tianjin University of Technology and Education (TUTE), China",
+      "detail": "Conducted research on AI-enabled manufacturing professionals, smart industry implementation, and industrial robotics."
+    }
+  ],
+  "education": [
+    {
+      "period": "2019 – 2023",
+      "title": "Doctoral Studies (Ph.D.) in Intelligent Manufacturing & Industrial Robotics",
+      "institution": "Tianjin University of Technology and Education (TUTE), China"
+    },
+    {
+      "period": "2021",
+      "title": "EPIP Level 1 Key-Teacher Certification (139 Hours, Cert. No. TUTE2021001)",
+      "institution": "Tianjin University of Technology and Education (TUTE), China"
+    }
+  ],
+  "achievements": [
+    "2021 World Robot Contest Championships (Beijing): First Place (Team Award, 中埃筑梦团), Industrial Robot Engineering Application and Innovation discipline.",
+    "Certificate of Appreciation (September 2021): Embassy of the Federal Democratic Republic of Ethiopia in Beijing, recognizing contributions to the Luban Workshop and EPIP training model."
+  ],
+  "publications": [
+    {
+      "title": "Artificial Intelligent Manufacturing Professionals for Modern Smart Industries from TVET Sector",
+      "venue": "IJERT, Vol. 9, Issue 11 (Nov 2020) · Handiso Selamu Yisihak, Yujun Cai",
+      "url": "https://www.ijert.org/artificial-intelligent-manufacturing-professionals-for-modern-smart-industries-from-technical-and-vocational-education-and-training-tvet-sector"
+    },
+    {
+      "title": "Professionals and Implementation of Artificial Intelligent Manufacturing Process in Manufacturing Industry",
+      "venue": "IJERT (Nov 2020) · Handiso Selamu Yisihak, Yujun Cai",
+      "url": "https://www.ijert.org/professionals-and-implementation-of-artificial-intelligent-manufacturing-process-in-manufacturing-industry"
+    },
+    {
+      "title": "Artificial Intelligent Manufacturing for Modern Industry Sector",
+      "venue": "IJERT / Zenodo (Nov 2020) · Handiso Selamu Yisihak",
+      "url": "https://www.ijert.org/artificial-intelligent-manufacturing-for-modern-industry-sector-tianjin-university-of-technology-and-education-school-of-mechanical-engineering-department-of-artificial-intelligent-manufacturing"
+    }
+  ],
+  "capabilities": [
+    "TVET & Engineering Education (EPIP model, Luban Workshop training, curriculum design)",
+    "Industrial Robotics & Automation (PLC control, sensors, mechatronics, robot programming)",
+    "Smart / AI-Enabled Manufacturing (Industry 4.0, 3D printing, mold-flow, high-speed machining)",
+    "Computer-Aided Technologies (CAD, CAE, CAM, CAPP, CIMS, NC/CNC)",
+    "Institutional Leadership & Quality Systems (planning, budgeting, international partnerships)"
+  ]
+}
