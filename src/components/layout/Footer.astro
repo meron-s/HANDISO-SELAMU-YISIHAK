@@ -1,0 +1,54 @@
+---
+import { Linkedin, MapPin } from 'lucide-astro';
+import site from '../../../content/site.json';
+---
+
+<footer class="relative mt-auto bg-white/50 backdrop-blur-sm">
+  <div class="divider-gold" style="height: 1px; box-shadow: none;" aria-hidden="true"></div>
+  <div class="border-t border-sky-200">
+    <div
+      class="mx-auto flex max-w-canvas flex-col items-center justify-between gap-4 px-6 py-4 md:flex-row md:px-[62px] lg:h-[67px] lg:py-0"
+    >
+      <!-- Left: Verified social links only -->
+      <div class="flex items-center gap-3.5">
+        {
+          site.footer.socials.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${social.label} profile`}
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-navy-900 text-navy-900 transition-colors hover:border-gold-500 hover:text-gold-500"
+            >
+              {social.id === 'linkedin' && <Linkedin class="h-4 w-4" aria-hidden="true" />}
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- Center: Tagline -->
+      <p
+        class="text-center font-heading text-[11px] font-medium uppercase tracking-[0.14em] text-navy-900 sm:text-[13px] sm:tracking-[0.2em] md:text-[17px] md:tracking-[0.26em]"
+      >
+        {
+          site.footer.taglineParts.map((part, index) => (
+            <>
+              <span>{part}</span>
+              {index < site.footer.taglineParts.length - 1 && (
+                <span class="mx-2 text-gold-500" aria-hidden="true">
+                  &bull;
+                </span>
+              )}
+            </>
+          ))
+        }
+      </p>
+
+      <!-- Right: Location -->
+      <div class="flex items-center gap-1.5 text-[14px] font-medium text-navy-900">
+        <MapPin class="h-4 w-4 text-blue-600" aria-hidden="true" />
+        <span>{site.footer.location}</span>
+      </div>
+    </div>
+  </div>
+</footer>

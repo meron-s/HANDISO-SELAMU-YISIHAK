@@ -1,28 +1,14 @@
 ---
-import '../styles/global.css';
-
-const title = 'Dr. Selamu Yisihak Handiso | Engineering Education, Smart Manufacturing & Robotics';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Dr. Selamu Yisihak Handiso: Ethiopian engineering educator and robotics researcher advancing TVET, smart manufacturing and China-Africa cooperation."
-    />
-    <title>{title}</title>
-  </head>
-  <body class="bg-hero-gradient min-h-screen text-ink-700">
-    <main class="mx-auto max-w-content px-6 py-16 md:px-[62px]">
-      <h1 class="font-heading text-4xl font-extrabold text-navy-900">
-        Dr. Selamu Yisihak <span class="text-gold-gradient">Handiso</span>
-      </h1>
-      <p class="mt-4 max-w-xl text-base text-ink-700">
-        Engineering educator, robotics researcher and TVET leader in Addis Ababa.
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout activeNav="Home">
+  <section id="hero" class="mx-auto max-w-content px-6 pb-20 pt-32 md:px-[62px] md:pt-40">
+    <h1 class="font-heading text-4xl font-extrabold text-navy-900 md:text-5xl">
+      Dr. Selamu Yisihak <span class="text-gold-gradient">Handiso</span>
+    </h1>
+    <p class="mt-4 max-w-xl text-base text-ink-700">
+      Engineering educator, robotics researcher and TVET leader in Addis Ababa.
+    </p>
+  </section>
+</BaseLayout>
