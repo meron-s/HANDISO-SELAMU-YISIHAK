@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Achievements & Certificates | Dr. Selamu Yisihak Handiso",
+    "description": "Verified awards, WRCC 2021 team first place, EPIP Level 1 139-hour certification, and institutional recognitions of Dr. Selamu Yisihak Handiso."
+  },
+  "eyebrow": "Awards · Certificates · Training",
+  "h1Prefix": "Achievements &",
+  "h1Highlight": "Credentials",
+  "lead": "Documented robotics competition honours, EPIP teacher certification, and institutional recognitions.",
+  "featuredAward": {
+    "badge": "First Place (Team Award) · Verified",
+    "title": "2021 World Robot Contest Championships (WRCC)",
+    "discipline": "Robot Application Contest — Industrial Robot Engineering Application and Innovation",
+    "date": "September 2021 · Beijing, China",
+    "description": "Part of the Tianjin University of Technology and Education (TUTE) team (中埃筑梦团) that earned first place in the Industrial Robot Engineering Application and Innovation discipline at WRCC 2021, hosted by the Chinese Institute of Electronics among nearly 2,000 contestants from over 100 universities, institutes, and companies.",
+    "basePath": "/images/05-awards-and-achievements/wrcc-medals-badges",
+    "alt": "World Robot Conference 2021 competitor badge, competition medals, and 2022 China-Africa industrial robotics referee badge.",
+    "links": [
+      {
+        "label": "Official Contest News",
+        "url": "https://www.worldrobotconference.com/contest/news/2018.html"
+      },
+      {
+        "label": "China Daily Tianjin Coverage",
+        "url": "https://regional.chinadaily.com.cn/tianjin/lubanws/2022-08/17/c_849878.htm"
+      }
+    ]
+  },
+  "certificates": [
+    {
+      "id": "embassy-appreciation-2021",
+      "title": "Certificate of Appreciation — Luban Workshop & EPIP Formulation",
+      "issuer": "Embassy of the Federal Democratic Republic of Ethiopia, Beijing",
+      "date": "September 2021",
+      "credentialInfo": "Verified Document",
+      "basePath": "/images/04-certificates/embassy-appreciation-2021",
+      "alt": "Certificate of Appreciation from the Embassy of Ethiopia in Beijing awarded to Handiso Selamu Yisihak in September 2021."
+    },
+    {
+      "id": "bono-robot-appointment-2021",
+      "title": "Appointment: International Exchange Researcher & Robot R&D Engineer",
+      "issuer": "Tianjin Bono Intelligent Robot Technology Co., Ltd.",
+      "date": "October 2021 (Term: 2021–2023)",
+      "credentialInfo": "Verified Document",
+      "basePath": "/images/04-certificates/bono-robot-appointment-2021",
+      "alt": "Bilingual appointment certificate from Tianjin Bono Intelligent Robot Technology Co., Ltd. for Handiso Selamu Yisihak."
+    }
+  ],
+  "epipTraining": {
+    "title": "EPIP Level 1 Training for Key Teachers, Ethiopian Luban Workshop",
+    "issuer": "Tianjin University of Technology and Education (TUTE)",
+    "date": "30 March – 9 July 2021 · Certificate No. TUTE2021001",
+    "totalHours": "139 Total Hours",
+    "modules": [
+      { "name": "Industrial Robot Technology", "hours": "50 h" },
+      { "name": "Industrial Control Technology", "hours": "30 h" },
+      { "name": "Mechatronics Technology", "hours": "23 h" },
+      { "name": "Sensor Technology", "hours": "20 h" },
+      { "name": "Project Assessment", "hours": "10 h" },
+      { "name": "EPIP Methodology", "hours": "6 h" }
+    ]
+  }
+}
