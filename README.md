@@ -47,6 +47,26 @@ Structured content lives in `content/` (Markdown/JSON/YAML). Never publish unver
 3. Update `assets-source/manifest.csv` with `rights_ok`, `verified`, `alt`, `caption`, and `credit`.
 4. Commit only processed, EXIF-stripped web assets under `public/images/<collection>/`.
 
-## Deployment
+## Deployment (Vercel)
 
-Configured for static hosting (Cloudflare Pages, Netlify, or Vercel) with `npm run build` and output directory `dist`. See `.env.example` for environment variable names.
+The repository is pre-configured for **Vercel** static hosting via `vercel.json`:
+
+- **Framework preset:** `astro` (`output: 'static'`)
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- **Canonical URL:** Uses `PUBLIC_SITE_URL` if set, otherwise Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (default fallback: `https://selamu-handiso.vercel.app`)
+- **Security & cache headers:** Configured in `vercel.json` (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Robots-Tag: noindex, nofollow` on `/tokens`, and immutable caching for `/_astro/*`, `/fonts/*`, `/images/*`)
+
+### Connecting & Deploying to Vercel
+
+1. Import the GitHub repository (`meron-s/HANDISO-SELAMU-YISIHAK`) in Vercel Dashboard -> **Add New Project** (or run `npx vercel` / `npx vercel --prod` locally).
+2. Add optional environment variables in **Project Settings -> Environment Variables** (see `.env.example`):
+   - `PUBLIC_SITE_URL` — optional custom domain URL (leave unset to use Vercel's generated `.vercel.app` domain).
+   - `PUBLIC_CONTACT_FORM_ENDPOINT` — optional form endpoint; when omitted, `/contact` uses the verified direct mail intake fallback.
+3. Merge approved PRs into `main` to trigger production deployments, then tag the release:
+
+```bash
+git switch main && git pull --ff-only
+git tag -a v1.0.0 -m "Release v1.0.0"
+git push origin v1.0.0
+```
