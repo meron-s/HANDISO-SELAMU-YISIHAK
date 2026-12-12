@@ -28,7 +28,7 @@ const {
   extraJsonLd = [],
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://selamu-handiso.pages.dev';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://selamu-handiso.vercel.app';
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
 

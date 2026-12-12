@@ -14,7 +14,7 @@ const routes = [
 ];
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.toString() ?? 'https://selamu-handiso.pages.dev').replace(/\/$/, '');
+  const base = (site?.toString() ?? 'https://selamu-handiso.vercel.app').replace(/\/$/, '');
   const lastmod = '2026-12-12';
   const urls = routes
     .map(

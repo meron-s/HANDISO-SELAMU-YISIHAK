@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.toString() ?? 'https://selamu-handiso.pages.dev').replace(/\/$/, '');
+  const base = (site?.toString() ?? 'https://selamu-handiso.vercel.app').replace(/\/$/, '');
   const body = `User-agent: *
 Allow: /
 Disallow: /tokens
