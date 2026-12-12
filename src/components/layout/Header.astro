@@ -10,7 +10,12 @@ interface Props {
 const { activeNav = 'Home' } = Astro.props;
 ---
 
-<header id="site-header" class="fixed inset-x-0 top-0 z-40 transition-all duration-200" data-header>
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-40 transition-all duration-200"
+  data-header
+  data-over-hero={activeNav === 'Home' ? 'true' : undefined}
+>
   <div
     class="mx-auto flex max-w-canvas items-center justify-between px-4 pt-3 md:px-8 xl:px-[60px] xl:pt-[22px]"
   >
@@ -23,7 +28,9 @@ const { activeNav = 'Home' } = Astro.props;
         size={56}
         class="h-11 w-11 transition-transform duration-200 group-hover:scale-[1.03] xl:h-[58px] xl:w-[58px]"
       />
-      <span class="font-heading text-[15px] font-bold leading-[1.12] text-navy-900 xl:text-[17px]">
+      <span
+        class="header-wordmark font-heading text-[15px] font-bold leading-[1.12] text-navy-900 transition-colors duration-200 xl:text-[17px]"
+      >
         <span class="block">{site.brand.wordmarkLine1}</span>
         <span class="block">{site.brand.wordmarkLine2}</span>
         <span class="sr-only"> — Home</span>
@@ -183,6 +190,16 @@ const { activeNav = 'Home' } = Astro.props;
     width: 22px;
   }
 
+  [data-header][data-over-hero='true'] .header-wordmark {
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(3, 10, 24, 0.6);
+  }
+
+  [data-header][data-over-hero='true'] .btn-royal {
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 6px 18px rgba(3, 10, 24, 0.35);
+  }
+
   [data-header].is-scrolled > div {
     padding-top: 12px;
   }
@@ -200,9 +217,19 @@ const { activeNav = 'Home' } = Astro.props;
   const closeBtn = document.getElementById('mobile-menu-close');
   const drawerLinks = document.querySelectorAll('[data-mobile-nav-link]');
 
+  const heroSection = document.getElementById('hero');
+
   const onScroll = () => {
     if (!header) return;
     header.classList.toggle('is-scrolled', window.scrollY > 24);
+    if (heroSection) {
+      const heroRect = heroSection.getBoundingClientRect();
+      if (heroRect.bottom > 78) {
+        header.setAttribute('data-over-hero', 'true');
+      } else {
+        header.removeAttribute('data-over-hero');
+      }
+    }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

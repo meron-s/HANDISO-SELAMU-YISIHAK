@@ -108,93 +108,95 @@
 }
 
 /* Buttons (UIUX_PROMPT.md Part C.1 & E) */
-.btn-gold {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  color: #10264a;
-  background: linear-gradient(180deg, #f7c148 0%, #e4a11b 55%, #d48f0e 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    var(--shadow-gold);
-  transition:
-    transform 180ms ease,
-    filter 180ms ease,
-    box-shadow 180ms ease;
-}
+@layer components {
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: #10264a;
+    background: linear-gradient(180deg, #f7c148 0%, #e4a11b 55%, #d48f0e 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      var(--shadow-gold);
+    transition:
+      transform 180ms ease,
+      filter 180ms ease,
+      box-shadow 180ms ease;
+  }
 
-.btn-gold:hover {
-  filter: brightness(1.06);
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 10px 20px rgba(228, 161, 27, 0.42);
-}
+  .btn-gold:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      0 10px 20px rgba(228, 161, 27, 0.42);
+  }
 
-.btn-gold:active {
-  transform: translateY(1px);
-}
+  .btn-gold:active {
+    transform: translateY(1px);
+  }
 
-.btn-royal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  color: #ffffff;
-  background-color: var(--royal-700);
-  transition:
-    background-color 180ms ease,
-    transform 180ms ease;
-}
+  .btn-royal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--royal-700);
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease;
+  }
 
-.btn-royal:hover {
-  background-color: #163175;
-  transform: translateY(-1px);
-}
+  .btn-royal:hover {
+    background-color: #163175;
+    transform: translateY(-1px);
+  }
 
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  color: var(--navy-900);
-  background-color: var(--white);
-  border: 1.5px solid #c9d8e8;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease;
-}
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--navy-900);
+    background-color: var(--white);
+    border: 1.5px solid #c9d8e8;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
 
-.btn-outline:hover {
-  background-color: #f2f8fd;
-  border-color: var(--blue-600);
-}
+  .btn-outline:hover {
+    background-color: #f2f8fd;
+    border-color: var(--blue-600);
+  }
 
-.btn-blue {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  color: #ffffff;
-  background-color: var(--blue-600);
-  border-radius: 999px;
-  transition:
-    background-color 180ms ease,
-    transform 180ms ease;
-}
+  .btn-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--blue-600);
+    border-radius: 999px;
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease;
+  }
 
-.btn-blue:hover {
-  background-color: #105e88;
-  transform: translateY(-1px);
+  .btn-blue:hover {
+    background-color: #105e88;
+    transform: translateY(-1px);
+  }
 }
 
 /* Chamfered expertise tile (UIUX_PROMPT.md Part D.5) */
