@@ -36,7 +36,9 @@
 
   /* Fonts */
   --font-heading: 'Montserrat', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --radius-round: 999px;
 
   /* Layout */
   --container-max: 1360px;
@@ -138,6 +140,27 @@
   --danger: #f87171;
   --warning: #fbbf24;
   --scrim: rgba(9, 11, 16, 0.44);
+}
+
+[data-surface='ivory'] {
+  --brand: #9e6600;
+  --brand-hover: #835400;
+  --on-brand: #ffffff;
+  --brass: #b47400;
+
+  --bg: #fbf9f5;
+  --surface-1: #ffffff;
+  --surface-2: #f7eed9;
+  --surface-3: #e8e0cf;
+  --border-subtle: #e5decb;
+  --border-strong: #c8bea6;
+  --border-control: #10264a;
+
+  --text-1: #10264a;
+  --text-2: #364761;
+  --text-3: #526076;
+  --hero-navy: #10264a;
+  --hero-blue: #16397a;
 }
 
 ::selection {
