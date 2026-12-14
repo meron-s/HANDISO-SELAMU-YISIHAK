@@ -8,11 +8,18 @@
 @layer base {
   html {
     font-family: var(--font-body);
-    color: var(--ink-700);
-    background-color: var(--sky-50);
+    color: var(--text-1);
+    background-color: var(--bg);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) var(--surface-1);
+  }
+
+  body {
+    color: var(--text-1);
+    background-color: var(--bg);
   }
 
   h1,
@@ -21,209 +28,96 @@
   h4,
   .font-heading {
     font-family: var(--font-heading);
-    color: var(--navy-900);
+    color: var(--text-1);
+    text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 2px solid var(--navy-900);
-    outline-offset: 3px;
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 
   section[id],
   article[id],
   div[id] {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 88px;
   }
 }
 
-/* Gradients & surfaces (UIUX_PROMPT.md Part C.1 & C.3) */
-.bg-hero-gradient {
-  background: linear-gradient(100deg, #f8fcff 0%, #eaf5fc 45%, #d6ebf8 100%);
-}
-
-[data-theme='dark'] .bg-hero-gradient,
-.dark .bg-hero-gradient {
-  background: linear-gradient(100deg, #081221 0%, #0d1d35 45%, #12294a 100%);
-}
-
-.bg-hero-haze {
-  background: radial-gradient(circle at 62% 45%, rgba(255, 255, 255, 0.9), transparent 55%);
-}
-
-[data-theme='dark'] .bg-hero-haze,
-.dark .bg-hero-haze {
-  background: radial-gradient(circle at 62% 45%, rgba(31, 143, 203, 0.18), transparent 55%);
-}
-
-.bg-section-about {
-  background: linear-gradient(180deg, var(--sky-50) 0%, var(--sky-100) 100%);
-}
-
-.bg-achievements-gold {
-  background: linear-gradient(180deg, #fffaeb 0%, #ffefc8 100%);
-  border: 1.5px solid var(--gold-500);
-  box-shadow: 0 8px 22px rgba(228, 161, 27, 0.18);
-}
-
-[data-theme='dark'] .bg-achievements-gold,
-.dark .bg-achievements-gold {
-  background: linear-gradient(180deg, #271f0e 0%, #1d1609 100%);
-}
-
-.text-gold-gradient {
-  background: linear-gradient(180deg, #f2b33a 0%, #d8920f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.divider-gold {
-  height: 2px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #e4a11b 15%,
-    #f5bc3e 50%,
-    #e4a11b 85%,
-    transparent
-  );
-  box-shadow: 0 4px 8px rgba(228, 161, 27, 0.15);
-}
-
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-soft);
-}
-
-.glass-nav {
-  background: var(--glass-bg-nav);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 6px 18px rgba(16, 38, 74, 0.1);
-}
-
-/* Buttons (UIUX_PROMPT.md Part C.1 & E) */
 @layer components {
-  .btn-gold {
+  .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius-sm);
     font-family: var(--font-body);
-    font-weight: 600;
-    color: #10264a;
-    background: linear-gradient(180deg, #f7c148 0%, #e4a11b 55%, #d48f0e 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      var(--shadow-gold);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--on-brand);
+    background-color: var(--brand);
     transition:
-      transform 180ms ease,
-      filter 180ms ease,
-      box-shadow 180ms ease;
+      background-color var(--dur-1) var(--ease),
+      transform var(--dur-1) var(--ease);
   }
 
-  .btn-gold:hover {
-    filter: brightness(1.06);
-    transform: translateY(-2px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.65),
-      0 10px 20px rgba(228, 161, 27, 0.42);
+  .btn-primary:hover {
+    background-color: var(--brand-hover);
   }
 
-  .btn-gold:active {
-    transform: translateY(1px);
+  .btn-primary:active {
+    transform: scale(0.98);
   }
 
-  .btn-royal {
+  .btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-control);
     font-family: var(--font-body);
-    font-weight: 600;
-    color: #ffffff;
-    background-color: var(--royal-700);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-1);
+    background-color: transparent;
     transition:
-      background-color 180ms ease,
-      transform 180ms ease;
+      background-color var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease),
+      transform var(--dur-1) var(--ease);
   }
 
-  .btn-royal:hover {
-    background-color: #163175;
-    transform: translateY(-1px);
+  .btn-secondary:hover {
+    background-color: var(--surface-2);
+    border-color: var(--text-1);
   }
 
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    font-family: var(--font-body);
-    font-weight: 600;
-    color: var(--navy-900);
-    background-color: var(--white);
-    border: 1.5px solid #c9d8e8;
-    transition:
-      background-color 180ms ease,
-      border-color 180ms ease;
+  .btn-secondary:active {
+    transform: scale(0.98);
   }
 
-  .btn-outline:hover {
-    background-color: #f2f8fd;
-    border-color: var(--blue-600);
+  .rule-brass {
+    height: 1px;
+    width: 100%;
+    background-color: var(--brass);
+    opacity: 0.45;
   }
 
-  .btn-blue {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    font-family: var(--font-body);
-    font-weight: 600;
-    color: #ffffff;
-    background-color: var(--blue-600);
-    border-radius: 999px;
-    transition:
-      background-color 180ms ease,
-      transform 180ms ease;
+  .hero-backdrop-mask {
+    -webkit-mask-image: linear-gradient(to bottom, black 42%, transparent 94%);
+    mask-image: linear-gradient(to bottom, black 42%, transparent 94%);
   }
 
-  .btn-blue:hover {
-    background-color: #105e88;
-    transform: translateY(-1px);
+  @media (min-width: 1024px) {
+    .hero-backdrop-mask {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
   }
-}
-
-/* Chamfered expertise tile (UIUX_PROMPT.md Part D.5) */
-.icon-tile {
-  position: relative;
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--sky-200);
-  box-shadow: var(--shadow-tile);
-  clip-path: polygon(
-    10px 0,
-    100% 0,
-    100% calc(100% - 10px),
-    calc(100% - 10px) 100%,
-    0 100%,
-    0 10px
-  );
-  transition:
-    transform 200ms ease,
-    box-shadow 200ms ease;
-}
-
-.icon-tile:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 0 0 1px rgba(91, 182, 230, 0.45),
-    0 12px 24px rgba(31, 143, 203, 0.2);
 }
 
 @media (prefers-reduced-motion: reduce) {
