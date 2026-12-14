@@ -3,15 +3,16 @@ import { ArrowRight, BookOpen, Globe } from 'lucide-astro';
 import data from '../../../content/home-research-impact.json';
 ---
 
-<section class="border-t border-subtle bg-surface-1 py-16 md:py-24">
+<section class="border-t border-subtle bg-canvas py-16 md:py-24">
   <div class="mx-auto max-w-canvas px-6 md:px-12 xl:px-16">
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
       <!-- Left: Research & Contributions -->
       <article
         id={data.research.id}
-        class="flex flex-col justify-between border-t border-strong pt-6"
+        class="flex flex-col justify-between rounded-md border border-subtle bg-surface-1 p-6 shadow-subtle md:p-8"
       >
         <div>
+          <div class="mb-4 h-[2px] w-12 bg-brass" aria-hidden="true"></div>
           <div class="flex items-center gap-3 text-ink-2">
             <BookOpen class="h-5 w-5" aria-hidden="true" />
             <span class="font-mono text-xs tabular-nums text-ink-3">01 · Scholarship</span>
@@ -35,9 +36,10 @@ import data from '../../../content/home-research-impact.json';
       <!-- Right: China-Africa Impact -->
       <article
         id={data.impact.id}
-        class="flex flex-col justify-between border-t border-strong pt-6"
+        class="flex flex-col justify-between rounded-md border border-subtle bg-surface-1 p-6 shadow-subtle md:p-8"
       >
         <div>
+          <div class="mb-4 h-[2px] w-12 bg-brass" aria-hidden="true"></div>
           <div class="flex items-center gap-3 text-ink-2">
             <Globe class="h-5 w-5" aria-hidden="true" />
             <span class="font-mono text-xs tabular-nums text-ink-3">02 · Cooperation</span>

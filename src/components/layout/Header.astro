@@ -31,13 +31,10 @@ const startsOverHero = activeNav === 'Home';
         class="h-10 w-10 shrink-0 transition-transform duration-150 group-hover:scale-[1.02] md:h-11 md:w-11"
       />
       <span
-        class:list={[
-          'text-sm font-semibold leading-tight text-ink-1 md:text-base',
-          startsOverHero ? 'font-display' : 'font-heading',
-        ]}
+        class:list={['font-display text-sm font-semibold leading-tight text-ink-1 md:text-base']}
       >
         <span class="block">{site.brand.wordmarkLine1}</span>
-        <span class:list={['block', startsOverHero ? 'text-brass' : 'text-ink-2']}>
+        <span class="block text-brass-ink">
           {site.brand.wordmarkLine2}
         </span>
         <span class="sr-only"> — Home</span>
@@ -76,10 +73,7 @@ const startsOverHero = activeNav === 'Home';
     <div class="flex shrink-0 items-center gap-3">
       <a
         href={site.headerCta.href}
-        class:list={[
-          'btn-primary hidden xl:inline-flex',
-          startsOverHero ? 'rounded-[var(--radius-round)]' : '',
-        ]}
+        class="btn-primary hidden rounded-[var(--radius-round)] xl:inline-flex"
       >
         <span>{site.headerCta.label}</span>
         <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
