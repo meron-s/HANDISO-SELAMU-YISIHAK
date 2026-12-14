@@ -27,6 +27,7 @@ import aboutPage from '../../content/about-page.json';
       >
         About Dr. Selamu Yisihak Handiso
       </h1>
+      <div class="mt-4 h-[2px] w-14 bg-brass" aria-hidden="true"></div>
 
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-2">
         {aboutPage.lead}
@@ -39,11 +40,13 @@ import aboutPage from '../../content/about-page.json';
   </section>
 
   <!-- Biography & Podium Portrait -->
-  <section class="bg-surface-1 py-16">
+  <section data-surface="mist" class="bg-canvas py-16">
     <div
       class="mx-auto grid max-w-canvas grid-cols-1 items-start gap-12 px-6 md:px-12 lg:grid-cols-12 xl:px-16"
     >
-      <div class="lg:col-span-7">
+      <div
+        class="rounded-md border border-subtle bg-surface-1 p-6 shadow-subtle md:p-8 lg:col-span-7"
+      >
         <h2 class="font-heading text-2xl font-semibold text-ink-1">Professional biography</h2>
         <div class="mt-6 space-y-4 text-base leading-[1.7] text-ink-2">
           {aboutPage.bioParagraphs.map((p) => <p>{p}</p>)}
@@ -70,7 +73,7 @@ import aboutPage from '../../content/about-page.json';
       </div>
 
       <aside class="lg:col-span-5">
-        <figure class="overflow-hidden rounded-md border border-subtle bg-canvas">
+        <figure class="overflow-hidden rounded-md border border-subtle bg-surface-1 shadow-subtle">
           <picture class="block aspect-[4/3] w-full bg-surface-2">
             <source
               type="image/avif"
@@ -109,17 +112,17 @@ import aboutPage from '../../content/about-page.json';
       <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
         {
           aboutPage.education.map((edu) => (
-            <article class="flex flex-col justify-between rounded-md border border-subtle bg-surface-1 p-6">
+            <article class="flex flex-col justify-between rounded-md border border-subtle bg-surface-1 p-6 shadow-subtle">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span class="font-mono tabular-nums text-ink-3">{edu.period}</span>
                   <span class="inline-flex items-center gap-2 text-ink-2">
-                    <span class="h-2 w-2 rounded-sm bg-brand" aria-hidden="true" />
+                    <span class="h-2 w-2 rounded-sm bg-brass" aria-hidden="true" />
                     {edu.badge}
                   </span>
                 </div>
                 <h3 class="mt-3 font-heading text-lg font-medium text-ink-1">{edu.credential}</h3>
-                <p class="mt-1 text-sm font-medium text-brand">{edu.field}</p>
+                <p class="mt-1 text-sm font-medium text-brass-ink">{edu.field}</p>
               </div>
               <p class="mt-4 border-t border-subtle pt-3 text-sm text-ink-2">{edu.institution}</p>
             </article>
@@ -130,7 +133,7 @@ import aboutPage from '../../content/about-page.json';
   </section>
 
   <!-- Guiding Values (Open Indexed List) -->
-  <section class="border-t border-subtle bg-surface-1 py-16">
+  <section data-surface="mist" class="border-t border-subtle bg-canvas py-16">
     <div
       class="mx-auto grid max-w-canvas grid-cols-1 gap-10 px-6 md:px-12 lg:grid-cols-12 xl:px-16"
     >
@@ -142,7 +145,9 @@ import aboutPage from '../../content/about-page.json';
         </p>
       </div>
 
-      <ul class="divide-y divide-subtle border-y border-subtle lg:col-span-8">
+      <ul
+        class="divide-y divide-subtle overflow-hidden rounded-md border border-subtle bg-surface-1 px-6 shadow-subtle lg:col-span-8"
+      >
         {
           aboutPage.values.map((val, idx) => (
             <li class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-[48px_220px_1fr] sm:items-baseline sm:gap-4">
