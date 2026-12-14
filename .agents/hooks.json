@@ -1,0 +1,16 @@
+{
+  "design-taste-auto-scan": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/design-scan-hook.mjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

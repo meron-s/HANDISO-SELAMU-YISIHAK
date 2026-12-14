@@ -1,0 +1,121 @@
+/* Section 6 Pure Neutral Token Contract reference (WCAG-verified).
+   Note: Existing production site pages currently use src/styles/tokens.css (--navy-900, --sky-50, --gold-500, etc.). */
+:root {
+  --brand: #111111;
+  --brand-hover: #292929;
+  --on-brand: #ffffff;
+  --ring: var(--brand);
+
+  --bg: #ffffff;
+  --surface-1: #f7f7f7;
+  --surface-2: #eeeeee;
+  --surface-3: #e4e4e4;
+  --border-subtle: #e4e4e4;
+  --border-strong: #c4c4c4;
+  --border-control: #767676;
+
+  --text-1: #111111;
+  --text-2: #525252;
+  --text-3: #666666;
+
+  --selected: #ebebeb;
+  --danger: #c81e1e;
+  --warning: #9a4a00;
+  --thumb: #ffffff;
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-2: 0 8px 24px -4px rgba(0, 0, 0, 0.18);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 150ms;
+  --dur-2: 220ms;
+  --dur-3: 400ms;
+}
+
+[data-theme='dark'] {
+  --brand: #f5f5f5;
+  --brand-hover: #dcdcdc;
+  --on-brand: #0a0a0a;
+
+  --bg: #0a0a0a;
+  --surface-1: #141414;
+  --surface-2: #1e1e1e;
+  --surface-3: #282828;
+  --border-subtle: #262626;
+  --border-strong: #3d3d3d;
+  --border-control: #737373;
+  --text-1: #f5f5f5;
+  --text-2: #b3b3b3;
+  --text-3: #949494;
+  --selected: #262626;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+
+[data-ramp='warm'] {
+  --bg: #fbf9f5;
+  --surface-1: #f5f2ec;
+  --surface-2: #ece8e0;
+  --surface-3: #e3ded5;
+  --border-subtle: #e3ded5;
+  --border-strong: #c9c3b8;
+  --border-control: #7a7468;
+  --text-1: #17140f;
+  --text-2: #524d45;
+  --text-3: #655f55;
+  --selected: #ece8e0;
+  --danger: #b91c1c;
+  --warning: #8f4400;
+}
+
+[data-ramp='warm'][data-theme='dark'] {
+  --bg: #12110f;
+  --surface-1: #1b1916;
+  --surface-2: #252320;
+  --surface-3: #2b2824;
+  --border-subtle: #2b2824;
+  --border-strong: #46423b;
+  --border-control: #807a6f;
+  --text-1: #faf6ee;
+  --text-2: #bdb7ab;
+  --text-3: #9d978b;
+  --selected: #2a2723;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+
+[data-ramp='ink'] {
+  --bg: #f8f9fb;
+  --surface-1: #f1f3f6;
+  --surface-2: #e8ebf0;
+  --surface-3: #dfe3ea;
+  --border-subtle: #dfe3ea;
+  --border-strong: #c2c8d2;
+  --border-control: #6f7889;
+  --text-1: #0f1420;
+  --text-2: #4a5263;
+  --text-3: #586174;
+  --selected: #e8ebf0;
+  --danger: #b91c1c;
+  --warning: #8f4400;
+}
+
+[data-ramp='ink'][data-theme='dark'] {
+  --bg: #090b10;
+  --surface-1: #11141b;
+  --surface-2: #1a1d25;
+  --surface-3: #20242c;
+  --border-subtle: #20242c;
+  --border-strong: #3a4151;
+  --border-control: #78819a;
+  --text-1: #f6f7fa;
+  --text-2: #b0b7c7;
+  --text-3: #939bb0;
+  --selected: #1e232d;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
