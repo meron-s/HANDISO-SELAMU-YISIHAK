@@ -27,7 +27,12 @@ export default {
         hover: 'var(--brand-hover)',
         on: 'var(--on-brand)',
       },
-      brass: 'var(--brass)',
+      brass: {
+        DEFAULT: 'var(--brass)',
+        hover: 'var(--brass-hover)',
+        on: 'var(--on-brass)',
+        ink: 'var(--brass-ink)',
+      },
       selected: 'var(--selected)',
       danger: 'var(--danger)',
       warning: 'var(--warning)',

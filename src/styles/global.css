@@ -55,16 +55,17 @@
     border-radius: var(--radius-sm);
     font-family: var(--font-body);
     font-size: 14px;
-    font-weight: 500;
-    color: var(--on-brand);
-    background-color: var(--brand);
+    font-weight: 600;
+    color: var(--on-brass);
+    background-color: var(--brass);
+    box-shadow: var(--shadow-1);
     transition:
       background-color var(--dur-1) var(--ease),
       transform var(--dur-1) var(--ease);
   }
 
   .btn-primary:hover {
-    background-color: var(--brand-hover);
+    background-color: var(--brass-hover);
   }
 
   .btn-primary:active {
@@ -83,8 +84,8 @@
     font-family: var(--font-body);
     font-size: 14px;
     font-weight: 500;
-    color: var(--text-1);
-    background-color: transparent;
+    color: var(--brand);
+    background-color: var(--surface-1);
     transition:
       background-color var(--dur-1) var(--ease),
       border-color var(--dur-1) var(--ease),
@@ -93,7 +94,7 @@
 
   .btn-secondary:hover {
     background-color: var(--surface-2);
-    border-color: var(--text-1);
+    border-color: var(--brand);
   }
 
   .btn-secondary:active {

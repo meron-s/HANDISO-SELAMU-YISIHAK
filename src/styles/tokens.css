@@ -1,10 +1,13 @@
 :root {
-  /* Primary brand accent (Executive Royal Navy) */
-  --brand: #16397a;
-  --brand-hover: #0f295c;
+  /* Primary brand accent (Deep Navy) & Champagne Gold CTAs */
+  --brand: #102747;
+  --brand-hover: #1b3b6b;
   --on-brand: #ffffff;
   --ring: var(--brand);
-  --brass: #9e6600;
+  --brass: #c99525;
+  --brass-hover: #b8861d;
+  --on-brass: #102747;
+  --brass-ink: #8b5d00;
 
   /* Pure Neutral Light Surfaces (R=G=B) */
   --bg: #ffffff;
@@ -74,24 +77,34 @@
   --scrim: rgba(9, 11, 16, 0.45);
 }
 
-/* Pre-verified ink editorial ramp (Channel spread <= 16 light, <= 12 dark) */
+/* Unified Academic Executive Palette (Warm Ivory #F5F2EA + Soft White Cards #FFFFFF + Deep Navy #102747) */
 [data-ramp='ink'] {
-  --bg: #f8f9fb;
-  --surface-1: #f1f3f6;
-  --surface-2: #e8ebf0;
-  --surface-3: #dfe3ea;
-  --border-subtle: #dfe3ea;
-  --border-strong: #c2c8d2;
-  --border-control: #6f7889;
+  --brand: #102747;
+  --brand-hover: #1b3b6b;
+  --on-brand: #ffffff;
+  --brass: #c99525;
+  --brass-hover: #b8861d;
+  --on-brass: #102747;
+  --brass-ink: #8b5d00;
 
-  --text-1: #0f1420;
-  --text-2: #4a5263;
-  --text-3: #586174;
+  --bg: #f5f2ea;
+  --surface-1: #ffffff;
+  --surface-2: #f3f1eb;
+  --surface-3: #f1efea;
+  --border-subtle: #e2ddd0;
+  --border-strong: #c8c1b0;
+  --border-control: #606e80;
 
-  --selected: #e8ebf0;
+  --text-1: #102747;
+  --text-2: #26364b;
+  --text-3: #4e5d73;
+
+  --selected: #f3f1eb;
   --danger: #b91c1c;
-  --warning: #8f4400;
-  --scrim: rgba(9, 11, 16, 0.44);
+  --warning: #884200;
+  --scrim: rgba(16, 39, 71, 0.44);
+  --shadow-1: 0 2px 6px rgba(16, 39, 71, 0.06);
+  --shadow-2: 0 12px 32px -8px rgba(16, 39, 71, 0.14);
 }
 
 [data-ramp='ink'][data-theme='dark'] {
@@ -142,25 +155,53 @@
   --scrim: rgba(9, 11, 16, 0.44);
 }
 
-[data-surface='ivory'] {
-  --brand: #9e6600;
-  --brand-hover: #835400;
+/* Cool Mist alternating section surface (#E9EDF2 background with #FFFFFF cards) */
+[data-surface='mist'] {
+  --brand: #102747;
+  --brand-hover: #1b3b6b;
   --on-brand: #ffffff;
-  --brass: #b47400;
+  --brass: #c99525;
+  --brass-hover: #b8861d;
+  --on-brass: #102747;
+  --brass-ink: #8b5d00;
 
-  --bg: #fbf9f5;
+  --bg: #e9edf2;
   --surface-1: #ffffff;
-  --surface-2: #f7eed9;
-  --surface-3: #e8e0cf;
-  --border-subtle: #e5decb;
-  --border-strong: #c8bea6;
-  --border-control: #10264a;
+  --surface-2: #f5f2ea;
+  --surface-3: #dfe5ed;
+  --border-subtle: #d4dce6;
+  --border-strong: #b6c2d2;
+  --border-control: #58677a;
 
-  --text-1: #10264a;
-  --text-2: #364761;
-  --text-3: #526076;
-  --hero-navy: #10264a;
-  --hero-blue: #16397a;
+  --text-1: #102747;
+  --text-2: #26364b;
+  --text-3: #4e5d73;
+
+  --selected: #f5f2ea;
+}
+
+[data-surface='ivory'] {
+  --brand: #102747;
+  --brand-hover: #1b3b6b;
+  --on-brand: #ffffff;
+  --brass: #c99525;
+  --brass-hover: #b8861d;
+  --on-brass: #102747;
+  --brass-ink: #8b5d00;
+
+  --bg: #f5f2ea;
+  --surface-1: #ffffff;
+  --surface-2: #f6eed9;
+  --surface-3: #ece6d8;
+  --border-subtle: #e2ddd0;
+  --border-strong: #c8c1b0;
+  --border-control: #102747;
+
+  --text-1: #102747;
+  --text-2: #26364b;
+  --text-3: #4e5d73;
+  --hero-navy: #102747;
+  --hero-blue: #1b3b6b;
 }
 
 ::selection {
