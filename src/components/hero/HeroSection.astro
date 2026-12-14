@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, ArrowRight, GraduationCap, Trophy, Users } from 'lucide-astro';
+import { ArrowRight, GraduationCap, Trophy, Users } from 'lucide-astro';
 import hero from '../../../content/home-hero.json';
 ---
 
@@ -50,7 +50,7 @@ import hero from '../../../content/home-hero.json';
 
   <!-- Mobile & Tablet Atmospheric Split-Overlap Banner (< 1024px) -->
   <div
-    class="pointer-events-none absolute inset-x-0 top-16 h-[468px] overflow-hidden sm:h-[440px] md:top-20 md:h-[468px] lg:hidden"
+    class="pointer-events-none absolute inset-x-0 top-16 h-[424px] overflow-hidden sm:h-[428px] md:top-20 md:h-[468px] lg:hidden"
     aria-hidden="true"
   >
     <picture class="block h-full w-full opacity-95">
@@ -77,7 +77,7 @@ import hero from '../../../content/home-hero.json';
 
     <!-- Mobile Right Curved Real Portrait overlapping atmospheric backdrop -->
     <div
-      class="absolute right-0 top-8 h-[396px] w-[56%] overflow-hidden sm:top-6 sm:h-[388px] sm:w-[52%] md:h-[412px] md:w-[48%]"
+      class="absolute right-0 top-6 h-[364px] w-[56%] overflow-hidden sm:h-[372px] sm:w-[52%] md:h-[412px] md:w-[48%]"
     >
       <div class="relative h-full w-full" style="clip-path: url(#hero-portrait-arc-mobile);">
         <picture class="block h-full w-full">
@@ -243,31 +243,17 @@ import hero from '../../../content/home-hero.json';
         skilled Africa.
       </p>
 
-      <!-- Rounded-Edge CTA Buttons matching reference -->
-      <div
-        class="mt-4 flex flex-col items-start gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
-      >
-        <a
-          href={hero.primaryCta.href}
-          class="btn-primary w-[160px] justify-center rounded-[var(--radius-round)] sm:w-auto"
-        >
+      <!-- Primary CTA -->
+      <div class="mt-5 flex flex-wrap items-center gap-4 sm:mt-6">
+        <a href={hero.primaryCta.href} class="btn-primary rounded-[var(--radius-round)] px-6">
           <span>{hero.primaryCta.label}</span>
           <ArrowRight class="h-4 w-4" aria-hidden="true" />
-        </a>
-
-        <a
-          href={hero.secondaryCta.href}
-          download="Selamu-Yisihak-Handiso-CV.pdf"
-          class="btn-secondary w-[160px] justify-center rounded-[var(--radius-round)] bg-surface-1 sm:w-auto"
-        >
-          <span>{hero.secondaryCta.label}</span>
-          <ArrowDown class="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
     </div>
 
     <!-- Bottom Elevated White Achievement Cards Strip -->
-    <div class="mt-8 sm:mt-10 lg:mt-16">
+    <div class="mt-10 sm:mt-12 lg:mt-16">
       <dl
         class="mx-auto flex max-w-[1120px] flex-col divide-y divide-subtle rounded-xl border border-subtle bg-surface-1 shadow-elevated md:flex-row md:divide-x md:divide-y-0 md:rounded-lg"
       >

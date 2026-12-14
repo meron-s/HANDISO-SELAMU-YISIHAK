@@ -1,5 +1,5 @@
 ---
-import { Download, Mail, MapPin, Printer } from 'lucide-astro';
+import { Mail, MapPin, Printer } from 'lucide-astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import cv from '../../content/cv.json';
 ---
@@ -24,15 +24,7 @@ import cv from '../../content/cv.json';
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <a
-          href="/docs/Selamu-Yisihak-Handiso-CV.pdf"
-          download="Selamu-Yisihak-Handiso-CV.pdf"
-          class="btn-primary"
-        >
-          <Download class="h-4 w-4" aria-hidden="true" />
-          <span>Download PDF</span>
-        </a>
-        <button type="button" id="print-cv-btn" class="btn-secondary">
+        <button type="button" id="print-cv-btn" class="btn-primary">
           <Printer class="h-4 w-4" aria-hidden="true" />
           <span>Print</span>
         </button>
