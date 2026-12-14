@@ -32,8 +32,8 @@ const startsOverHero = activeNav === 'Home';
       />
       <span
         class:list={[
-          'font-heading text-sm font-semibold leading-tight text-ink-1 md:text-base',
-          startsOverHero ? 'font-display' : '',
+          'text-sm font-semibold leading-tight text-ink-1 md:text-base',
+          startsOverHero ? 'font-display' : 'font-heading',
         ]}
       >
         <span class="block">{site.brand.wordmarkLine1}</span>
@@ -160,14 +160,16 @@ const startsOverHero = activeNav === 'Home';
 </header>
 
 <style>
-  [data-header][data-over-hero='true'] {
-    background-color: transparent;
-    border-bottom-color: transparent;
-  }
+  @media (min-width: 1024px) {
+    [data-header][data-over-hero='true'] {
+      background-color: transparent;
+      border-bottom-color: transparent;
+    }
 
-  [data-header].is-scrolled[data-over-hero='true'] {
-    background-color: var(--bg);
-    border-bottom-color: var(--border-subtle);
+    [data-header].is-scrolled[data-over-hero='true'] {
+      background-color: var(--bg);
+      border-bottom-color: var(--border-subtle);
+    }
   }
 </style>
 

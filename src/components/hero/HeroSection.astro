@@ -8,9 +8,9 @@ import hero from '../../../content/home-hero.json';
   data-surface="ivory"
   class="relative isolate overflow-hidden border-b border-subtle bg-canvas text-ink-1 lg:min-h-[840px]"
 >
-  <!-- Supplied luxury ivory/sky/gold hero backdrop -->
+  <!-- Supplied luxury ivory/sky/gold hero backdrop (desktop full-bleed) -->
   <div
-    class="hero-backdrop-mask pointer-events-none absolute inset-x-0 top-0 h-[360px] overflow-hidden opacity-45 lg:inset-0 lg:h-full lg:opacity-100"
+    class="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
     aria-hidden="true"
   >
     <picture class="block h-full w-full">
@@ -31,19 +31,109 @@ import hero from '../../../content/home-hero.json';
         height="576"
         fetchpriority="high"
         decoding="async"
-        class="h-full w-full select-none object-cover object-left-top lg:object-center"
+        class="h-full w-full select-none object-cover object-center"
       />
     </picture>
   </div>
 
-  <!-- SVG ClipPath definition for sweeping curved portrait mask on desktop -->
+  <!-- SVG ClipPath definitions for sweeping curved portrait masks -->
   <svg class="pointer-events-none absolute h-0 w-0" aria-hidden="true">
     <defs>
       <clipPath id="hero-portrait-arc" clipPathUnits="objectBoundingBox">
         <path d="M 0.72,0 C 0.34,0.16 0.05,0.46 0.14,1 L 1,1 L 1,0 Z"></path>
       </clipPath>
+      <clipPath id="hero-portrait-arc-mobile" clipPathUnits="objectBoundingBox">
+        <path d="M 1,0 C 0.36,0.12 0.14,0.44 0.22,1 L 1,1 Z"></path>
+      </clipPath>
     </defs>
   </svg>
+
+  <!-- Mobile & Tablet Atmospheric Split-Overlap Banner (< 1024px) -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-16 h-[468px] overflow-hidden sm:h-[440px] md:top-20 md:h-[468px] lg:hidden"
+    aria-hidden="true"
+  >
+    <picture class="block h-full w-full opacity-95">
+      <source
+        type="image/avif"
+        srcset="/images/01-professional-profile/hero-backdrop-ivory/768.avif 768w, /images/01-professional-profile/hero-backdrop-ivory/1024.avif 1024w"
+        sizes="100vw"
+      />
+      <source
+        type="image/webp"
+        srcset="/images/01-professional-profile/hero-backdrop-ivory/768.webp 768w, /images/01-professional-profile/hero-backdrop-ivory/1024.webp 1024w"
+        sizes="100vw"
+      />
+      <img
+        src="/images/01-professional-profile/hero-backdrop-ivory/1024.jpg"
+        alt=""
+        width="1024"
+        height="576"
+        fetchpriority="high"
+        decoding="async"
+        class="h-full w-full select-none object-cover object-[16%_42%]"
+      />
+    </picture>
+
+    <!-- Mobile Right Curved Real Portrait overlapping atmospheric backdrop -->
+    <div
+      class="absolute right-0 top-8 h-[396px] w-[56%] overflow-hidden sm:top-6 sm:h-[388px] sm:w-[52%] md:h-[412px] md:w-[48%]"
+    >
+      <div class="relative h-full w-full" style="clip-path: url(#hero-portrait-arc-mobile);">
+        <picture class="block h-full w-full">
+          <source
+            type="image/avif"
+            srcset="/images/01-professional-profile/about-podium/480.avif 480w, /images/01-professional-profile/about-podium/768.avif 768w"
+            sizes="(max-width: 1023px) 60vw, 480px"
+          />
+          <source
+            type="image/webp"
+            srcset="/images/01-professional-profile/about-podium/480.webp 480w, /images/01-professional-profile/about-podium/768.webp 768w"
+            sizes="(max-width: 1023px) 60vw, 480px"
+          />
+          <img
+            src="/images/01-professional-profile/about-podium/768.jpg"
+            alt="Dr. Selamu Yisihak Handiso speaking at the World Vocational and Technical Education Development Conference"
+            width="768"
+            height="512"
+            fetchpriority="high"
+            decoding="async"
+            class="h-full w-full object-cover object-[18%_12%]"
+          />
+        </picture>
+      </div>
+
+      <!-- Sweeping gold rim along mobile portrait arc -->
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="absolute inset-0 h-full w-full"
+      >
+        <path
+          d="M 100,0 C 36,12 14,44 22,100"
+          stroke="var(--brass)"
+          stroke-width="2"
+          vector-effect="non-scaling-stroke"></path>
+      </svg>
+    </div>
+
+    <!-- Sweeping Mobile S-Wave Divider transitioning into Ivory Canvas -->
+    <svg
+      viewBox="0 0 768 132"
+      preserveAspectRatio="none"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="absolute inset-x-0 bottom-0 z-10 h-[108px] w-full"
+    >
+      <path d="M 0,104 C 240,86 480,26 768,54 L 768,132 L 0,132 Z" fill="var(--bg)"></path>
+      <path d="M 0,98 C 240,80 480,12 768,38 L 768,58 C 480,32 240,92 0,108 Z" fill="var(--brass)"
+      ></path>
+      <path d="M 0,100 C 260,84 460,24 680,36 C 480,44 260,92 0,106 Z" fill="var(--hero-navy)"
+      ></path>
+    </svg>
+  </div>
 
   <!-- Desktop Right Curved Real Portrait (1024px+), arching cleanly past top-right nav -->
   <div
@@ -112,92 +202,55 @@ import hero from '../../../content/home-hero.json';
 
   <!-- Foreground Hero Container -->
   <div
-    class="relative z-20 mx-auto max-w-canvas px-6 pb-8 pt-20 md:px-12 md:pb-12 md:pt-28 lg:pb-16 lg:pt-32 xl:px-16"
+    class="relative z-20 mx-auto max-w-canvas px-5 pb-8 pt-20 sm:px-6 md:px-12 md:pb-12 md:pt-28 lg:pb-16 lg:pt-32 xl:px-16"
   >
-    <!-- Mobile & Tablet Portrait Showcase (curved bottom wave framing real conference photograph) -->
-    <figure class="mb-4 lg:hidden">
-      <div
-        class="relative overflow-hidden rounded-lg border border-strong bg-surface-1 shadow-elevated"
-      >
-        <picture class="block aspect-[16/9] w-full">
-          <source
-            type="image/avif"
-            srcset="/images/01-professional-profile/about-podium/480.avif 480w, /images/01-professional-profile/about-podium/768.avif 768w"
-            sizes="(max-width: 1023px) 100vw, 720px"
-          />
-          <source
-            type="image/webp"
-            srcset="/images/01-professional-profile/about-podium/480.webp 480w, /images/01-professional-profile/about-podium/768.webp 768w"
-            sizes="(max-width: 1023px) 100vw, 720px"
-          />
-          <img
-            src="/images/01-professional-profile/about-podium/768.jpg"
-            alt="Dr. Selamu Yisihak Handiso speaking at the World Vocational and Technical Education Development Conference"
-            width="768"
-            height="512"
-            fetchpriority="high"
-            decoding="async"
-            class="h-full w-full object-cover object-[10%_12%]"
-          />
-        </picture>
-
-        <!-- Sweeping bottom navy/gold accent along bottom edge of mobile portrait -->
-        <svg
-          viewBox="0 0 800 72"
-          preserveAspectRatio="none"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          class="pointer-events-none absolute inset-x-0 bottom-0 h-10 w-full"
-          aria-hidden="true"
-        >
-          <path d="M 0,62 C 240,54 480,14 800,32 L 800,72 L 0,72 Z" fill="var(--bg)"></path>
-          <path
-            d="M 0,58 C 260,48 480,10 800,26 L 800,36 C 480,22 260,56 0,66 Z"
-            fill="var(--brass)"></path>
-          <path d="M 40,58 C 280,48 480,18 680,26 C 500,30 280,54 40,64 Z" fill="var(--hero-navy)"
-          ></path>
-        </svg>
-      </div>
-    </figure>
-
     <!-- Left Editorial Copy Block -->
-    <div class="max-w-[540px] lg:min-h-[432px] lg:pt-4">
+    <div class="lg:min-h-[432px] lg:max-w-[540px] lg:pt-4">
       <div class="flex items-center gap-3">
-        <span class="h-[2px] w-8 shrink-0 bg-brass" aria-hidden="true"></span>
-        <p class="text-sm font-medium text-ink-2">Ph.D. in Engineering Education</p>
+        <span class="h-[2px] w-7 shrink-0 bg-brass sm:w-8" aria-hidden="true"></span>
+        <p class="text-xs font-medium text-ink-2 sm:text-sm">Ph.D. in Engineering Education</p>
       </div>
 
       <h1
         id="hero-heading"
-        class="font-display mt-3 font-semibold leading-[1.06] tracking-[-0.02em] text-ink-1"
+        class="font-display mt-2 font-semibold leading-[1.06] tracking-[-0.02em] text-ink-1 sm:mt-3"
       >
         <span
           id="hero-h1-line1"
-          class="block text-[32px] sm:text-[42px] md:text-[48px] xl:text-[56px]"
+          class="block text-[24px] sm:text-[36px] md:text-[44px] lg:text-[48px] xl:text-[56px]"
         >
           Handiso Selamu
         </span>
         <span
           id="hero-h1-line2"
-          class="mt-1 block text-[38px] text-brass sm:text-[48px] md:text-[56px] xl:text-[64px]"
+          class="mt-1 block text-[36px] text-brass sm:text-[44px] md:text-[52px] lg:text-[56px] xl:text-[64px]"
         >
           Yisihak
         </span>
       </h1>
 
-      <p class="font-display mt-4 text-xl font-medium text-ink-1 md:text-2xl">
+      <p
+        class="font-display mt-2 max-w-[58%] text-base font-medium leading-snug text-ink-1 sm:mt-3 sm:max-w-none sm:text-xl md:text-2xl lg:mt-4"
+      >
         Robotics &amp; TVET Leadership
       </p>
-      <div class="mt-2 h-[2px] w-14 bg-brass" aria-hidden="true"></div>
+      <div class="mt-2 h-[2px] w-12 bg-brass sm:w-14" aria-hidden="true"></div>
 
-      <p class="mt-4 max-w-[440px] text-base leading-relaxed text-ink-2">
+      <p
+        class="mt-3 max-w-[50%] text-xs leading-relaxed text-ink-2 sm:mt-4 sm:max-w-[54%] sm:text-sm md:max-w-[356px] lg:max-w-[440px] md:text-base"
+      >
         Advancing robotics, intelligent manufacturing, and technical and vocational education for a
         skilled Africa.
       </p>
 
       <!-- Rounded-Edge CTA Buttons matching reference -->
-      <div class="mt-6 flex flex-wrap items-center gap-4">
-        <a href={hero.primaryCta.href} class="btn-primary rounded-[var(--radius-round)]">
+      <div
+        class="mt-4 flex flex-col items-start gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+      >
+        <a
+          href={hero.primaryCta.href}
+          class="btn-primary w-[160px] justify-center rounded-[var(--radius-round)] sm:w-auto"
+        >
           <span>{hero.primaryCta.label}</span>
           <ArrowRight class="h-4 w-4" aria-hidden="true" />
         </a>
@@ -205,7 +258,7 @@ import hero from '../../../content/home-hero.json';
         <a
           href={hero.secondaryCta.href}
           download="Selamu-Yisihak-Handiso-CV.pdf"
-          class="btn-secondary rounded-[var(--radius-round)] bg-surface-1"
+          class="btn-secondary w-[160px] justify-center rounded-[var(--radius-round)] bg-surface-1 sm:w-auto"
         >
           <span>{hero.secondaryCta.label}</span>
           <ArrowDown class="h-4 w-4" aria-hidden="true" />
@@ -214,26 +267,26 @@ import hero from '../../../content/home-hero.json';
     </div>
 
     <!-- Bottom Elevated White Achievement Cards Strip -->
-    <div class="mt-6 lg:mt-16">
+    <div class="mt-8 sm:mt-10 lg:mt-16">
       <dl
-        class="mx-auto flex max-w-[1120px] flex-col divide-y divide-subtle rounded-lg border border-subtle bg-surface-1 shadow-elevated md:flex-row md:divide-x md:divide-y-0"
+        class="mx-auto flex max-w-[1120px] flex-col divide-y divide-subtle rounded-xl border border-subtle bg-surface-1 shadow-elevated md:flex-row md:divide-x md:divide-y-0 md:rounded-lg"
       >
         {
           hero.stats.map((stat) => (
-            <div class="flex flex-1 items-center gap-4 px-5 py-4 md:px-6 md:py-5">
+            <div class="flex flex-1 items-center gap-4 px-5 py-3 md:px-6 md:py-5">
               <div
-                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-round)] bg-surface-2 text-brass"
+                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-round)] bg-surface-2 text-brass md:h-12 md:w-12"
                 aria-hidden="true"
               >
-                {stat.icon === 'calendar' && <GraduationCap class="h-6 w-6" />}
-                {stat.icon === 'medal' && <Trophy class="h-6 w-6" />}
-                {stat.icon === 'briefcase' && <Users class="h-6 w-6" />}
+                {stat.icon === 'calendar' && <GraduationCap class="h-5 w-5 md:h-6 md:w-6" />}
+                {stat.icon === 'medal' && <Trophy class="h-5 w-5 md:h-6 md:w-6" />}
+                {stat.icon === 'briefcase' && <Users class="h-5 w-5 md:h-6 md:w-6" />}
               </div>
               <div class="min-w-0">
                 <dt class="font-display whitespace-nowrap text-lg font-semibold tabular-nums text-ink-1 md:text-base lg:text-xl">
                   {stat.title}
                 </dt>
-                <dd class="mt-1 text-sm text-ink-2">{stat.subtitle}</dd>
+                <dd class="mt-0.5 text-xs text-ink-2 sm:mt-1 sm:text-sm">{stat.subtitle}</dd>
               </div>
             </div>
           ))
