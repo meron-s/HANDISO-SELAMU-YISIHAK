@@ -1,15 +1,16 @@
 ---
-import { ArrowDown, ArrowRight, Briefcase, Calendar, Download, Medal, User } from 'lucide-astro';
+import { ArrowDown, ArrowRight, Briefcase, Calendar, Medal } from 'lucide-astro';
 import hero from '../../../content/home-hero.json';
 ---
 
 <section
   id="hero"
-  class="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#051126] text-white"
+  data-surface="dark"
+  class="relative isolate flex min-h-[100dvh] flex-col justify-end overflow-hidden bg-canvas text-ink-1"
 >
-  <!-- Preserved original hero artwork (zero stretch/distortion via object-cover + responsive focal positioning) -->
+  <!-- Full-bleed preserved hero artwork with top-window focus on mobile/tablet and full-bleed on desktop -->
   <div
-    class="pointer-events-none absolute inset-x-0 top-0 h-[45svh] min-h-[260px] max-h-[390px] overflow-hidden md:h-[58svh] md:max-h-[600px] lg:inset-0 lg:h-full lg:max-h-none"
+    class="hero-backdrop-mask pointer-events-none absolute inset-x-0 top-0 h-[44dvh] min-h-[260px] max-h-[400px] overflow-hidden md:h-[52dvh] md:max-h-[520px] lg:inset-0 lg:h-full lg:max-h-none"
     aria-hidden="true"
   >
     <picture class="block h-full w-full">
@@ -25,136 +26,79 @@ import hero from '../../../content/home-hero.json';
       />
       <img
         src="/images/01-professional-profile/hero-backdrop/1024.jpg"
-        alt="Dark navy global technology backdrop featuring a connected holographic world map, city skyline, circuit traces, and industrial robotic arm"
+        alt="Night cityscape beneath a connected world map lattice and an articulated industrial robotic arm"
         width="1024"
         height="503"
         fetchpriority="high"
         decoding="async"
-        class="h-full w-full select-none object-cover object-[84%_46%] md:object-[76%_44%] lg:object-[70%_center] xl:object-[62%_center]"
+        class="h-full w-full select-none object-cover object-[84%_46%] md:object-[76%_44%] lg:object-[72%_center] xl:object-[64%_center]"
       />
     </picture>
 
-    <!-- Portrait Mobile & Tablet overlay: 35–45% dark navy tint over the visual scene + seamless bottom fade into #051126 canvas -->
-    <div
-      class="absolute inset-0 lg:hidden"
-      style="background: linear-gradient(180deg, rgba(5, 17, 38, 0.45) 0%, rgba(5, 17, 38, 0.35) 38%, rgba(5, 17, 38, 0.44) 70%, rgba(5, 17, 38, 0.92) 90%, #051126 100%);"
-    >
-    </div>
-
-    <!-- Desktop & Landscape overlay: calibrated 35–45% dark navy directional veil preserving bright right artwork -->
-    <div
-      class="absolute inset-0 hidden lg:block"
-      style="background: linear-gradient(90deg, rgba(5, 17, 38, 0.45) 0%, rgba(5, 17, 38, 0.43) 44%, rgba(5, 17, 38, 0.36) 72%, rgba(5, 17, 38, 0.35) 100%), linear-gradient(180deg, rgba(5, 17, 38, 0.42) 0%, rgba(5, 17, 38, 0.14) 24%, rgba(5, 17, 38, 0.25) 100%);"
-    >
-    </div>
+    <!-- Single neutral scrim for reading contrast -->
+    <div class="absolute inset-0 bg-scrim"></div>
   </div>
 
-  <!-- Main hero content container -->
+  <!-- Hero Editorial Content -->
   <div
-    class="relative z-10 mx-auto flex w-full max-w-canvas flex-1 flex-col justify-end px-4 pb-5 pt-[clamp(165px,28svh,285px)] min-[390px]:px-5 sm:px-8 md:justify-end md:px-[56px] md:pb-12 md:pt-[340px] lg:justify-center lg:pb-[52px] lg:pt-[124px] xl:px-[64px]"
+    class="relative z-10 mx-auto flex w-full max-w-canvas flex-1 flex-col justify-end px-6 pb-8 pt-[200px] md:px-12 md:pb-12 md:pt-[280px] lg:justify-center lg:pb-16 lg:pt-28 xl:px-16"
   >
-    <!-- Text block positioned in the darker left area on desktop and crisp dark-navy base on mobile/tablet -->
-    <div class="max-w-[540px] lg:max-w-[565px] xl:max-w-[590px]">
-      <!-- Role chip -->
-      <div
-        class="inline-flex max-w-full flex-wrap items-center rounded-full border border-[#F5BC3E]/35 bg-[#081A3A]/75 px-3 py-1 text-[8.75px] font-semibold uppercase tracking-[0.04em] text-[#A8DBFF] backdrop-blur-md min-[390px]:text-[9.5px] min-[390px]:tracking-[0.055em] sm:px-4 sm:py-1.5 sm:text-[11px] sm:tracking-[0.085em]"
-      >
-        {hero.chip}
-      </div>
+    <div class="max-w-[540px] lg:max-w-[560px]">
+      <p class="text-sm font-medium text-ink-2">
+        Ph.D. in Engineering Education · Robotics &amp; TVET Leadership
+      </p>
 
-      <!-- Display H1 -->
       <h1
         id="hero-heading"
-        class="mt-2.5 font-heading text-[clamp(1.625rem,7.1vw,2.75rem)] font-extrabold uppercase leading-[1.06] tracking-[-0.01em] text-white md:mt-3.5 md:text-[46px] xl:text-[56px]"
+        class="mt-3 font-heading text-[36px] font-semibold leading-[1.06] tracking-[-0.02em] text-ink-1 md:text-[52px] xl:text-[64px]"
       >
-        <span id="hero-h1-line1" class="block drop-shadow-[0_2px_12px_rgba(3,10,24,0.55)]">
-          {hero.headingLine1}
-        </span>
-        <span
-          id="hero-h1-line2"
-          class="hero-gold-heading block drop-shadow-[0_2px_14px_rgba(3,10,24,0.5)]"
-        >
-          {hero.headingLine2}
-        </span>
+        <span id="hero-h1-line1" class="block">Handiso Selamu</span>
+        <span id="hero-h1-line2" class="block text-brass">Yisihak</span>
       </h1>
 
-      <!-- Subhead -->
-      <p
-        class="mt-2 max-w-[500px] font-heading text-[15px] font-bold leading-[1.3] text-[#8AD4FF] min-[390px]:text-[16px] sm:text-[19px] md:mt-3 xl:text-[22px]"
-      >
-        {hero.subhead}
+      <p class="mt-4 max-w-[480px] text-base leading-relaxed text-ink-2 md:text-lg">
+        Advancing robotics, intelligent manufacturing, and technical and vocational education for a
+        skilled Africa.
       </p>
 
-      <!-- Executive summary -->
-      <p
-        class="mt-2 max-w-[490px] text-[13px] leading-[1.5] text-[#DCE8F8]/90 min-[390px]:text-[13.5px] sm:text-[15px] md:mt-3 xl:text-[16px]"
-      >
-        {hero.paragraph}
-      </p>
-
-      <!-- Responsive CTA Buttons (single-line fit on mobile 360px+) -->
-      <div class="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-4">
-        <a
-          href={hero.primaryCta.href}
-          class="btn-gold h-[44px] flex-1 basis-[136px] whitespace-nowrap rounded-pill px-4 text-[13px] min-[390px]:text-[13.5px] sm:h-[46px] sm:w-[180px] sm:flex-none sm:px-6 sm:text-[15px]"
-        >
-          <User class="h-4 w-4 shrink-0" aria-hidden="true" />
+      <div class="mt-6 flex flex-wrap items-center gap-4">
+        <a href={hero.primaryCta.href} class="btn-primary">
           <span>{hero.primaryCta.label}</span>
-          <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
         </a>
 
         <a
           href={hero.secondaryCta.href}
           download="Selamu-Yisihak-Handiso-CV.pdf"
-          class="inline-flex h-[44px] flex-1 basis-[154px] items-center justify-center gap-1.5 whitespace-nowrap rounded-pill border border-white/30 bg-white/10 px-4 text-[13px] font-semibold text-white backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#F5BC3E]/65 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5BC3E] min-[390px]:text-[13.5px] sm:h-[46px] sm:w-[204px] sm:flex-none sm:px-6 sm:text-[15px]"
+          class="btn-secondary"
         >
-          <Download class="h-4 w-4 shrink-0 text-[#8AD4FF]" aria-hidden="true" />
           <span>{hero.secondaryCta.label}</span>
-          <ArrowDown class="h-4 w-4 shrink-0" aria-hidden="true" />
+          <ArrowDown class="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
 
-      <!-- Verified Credential Bar (dark executive frosted glass) -->
-      <div
-        class="mt-4 grid w-full max-w-[640px] grid-cols-1 divide-y divide-white/12 rounded-[14px] border border-white/15 bg-[#081834]/80 shadow-[0_14px_34px_rgba(3,10,24,0.45)] backdrop-blur-md sm:mt-7 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+      <!-- Quiet open hairline credential strip (no glass box or card grid) -->
+      <dl
+        class="mt-8 flex flex-col gap-4 border-t border-subtle pt-4 sm:flex-row sm:items-start sm:gap-8"
       >
         {
           hero.stats.map((stat) => (
-            <div class="group flex items-center gap-3 px-3.5 py-2 sm:px-4 sm:py-3">
-              <div
-                class="shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              >
-                {stat.icon === 'calendar' && (
-                  <Calendar class="h-4 w-4 text-[#F5BC3E] sm:h-[24px] sm:w-[24px]" />
-                )}
-                {stat.icon === 'medal' && (
-                  <Medal class="h-4 w-4 text-[#F5BC3E] sm:h-[24px] sm:w-[24px]" />
-                )}
-                {stat.icon === 'briefcase' && (
-                  <Briefcase class="h-4 w-4 text-[#8AD4FF] sm:h-[24px] sm:w-[24px]" />
-                )}
+            <div class="flex items-start gap-3">
+              <div class="mt-1 shrink-0 text-brass" aria-hidden="true">
+                {stat.icon === 'calendar' && <Calendar class="h-4 w-4" />}
+                {stat.icon === 'medal' && <Medal class="h-4 w-4" />}
+                {stat.icon === 'briefcase' && <Briefcase class="h-4 w-4" />}
               </div>
-              <div class="min-w-0 text-[11px] leading-[1.3] sm:text-[12px]">
-                <div class="font-bold text-white">{stat.title}</div>
-                <div class="text-[#B8CEE6]">{stat.subtitle}</div>
+              <div class="min-w-0">
+                <dt class="text-sm font-medium tabular-nums text-ink-1">{stat.title}</dt>
+                <dd class="text-xs text-ink-3">{stat.subtitle}</dd>
               </div>
             </div>
           ))
         }
-      </div>
+      </dl>
     </div>
   </div>
 
-  <!-- 2px Gold hairline divider at hero bottom -->
-  <div class="divider-gold relative z-20" aria-hidden="true"></div>
+  <div class="rule-brass relative z-20" aria-hidden="true"></div>
 </section>
-
-<style>
-  .hero-gold-heading {
-    background: linear-gradient(180deg, #fce28b 0%, #f5bc3e 52%, #e09912 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-</style>

@@ -8,41 +8,38 @@ interface Props {
 }
 
 const { activeNav = 'Home' } = Astro.props;
+const startsOverHero = activeNav === 'Home';
 ---
 
 <header
   id="site-header"
-  class="fixed inset-x-0 top-0 z-40 transition-all duration-200"
+  class="fixed inset-x-0 top-0 z-40 border-b border-subtle bg-canvas text-ink-1 transition-colors duration-150"
   data-header
-  data-over-hero={activeNav === 'Home' ? 'true' : undefined}
+  data-surface={startsOverHero ? 'dark' : undefined}
+  data-over-hero={startsOverHero ? 'true' : undefined}
 >
   <div
-    class="mx-auto flex max-w-canvas items-center justify-between px-4 pt-3 md:px-8 xl:px-[60px] xl:pt-[22px]"
+    class="mx-auto flex h-16 max-w-canvas items-center justify-between gap-4 px-6 md:h-20 md:px-12 xl:px-16"
   >
-    <!-- Brand Logo + Wordmark -->
+    <!-- Brand Mark + Editorial Wordmark -->
     <a
       href="/"
-      class="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500"
+      class="group flex min-w-0 shrink-0 items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
     >
       <HsyMonogram
-        size={56}
-        class="h-11 w-11 transition-transform duration-200 group-hover:scale-[1.03] xl:h-[58px] xl:w-[58px]"
+        size={40}
+        class="h-10 w-10 shrink-0 transition-transform duration-150 group-hover:scale-[1.02]"
       />
-      <span
-        class="header-wordmark font-heading text-[15px] font-bold leading-[1.12] text-navy-900 transition-colors duration-200 xl:text-[17px]"
-      >
+      <span class="font-heading text-sm font-medium leading-tight text-ink-1 md:text-base">
         <span class="block">{site.brand.wordmarkLine1}</span>
-        <span class="block">{site.brand.wordmarkLine2}</span>
+        <span class="block text-ink-2">{site.brand.wordmarkLine2}</span>
         <span class="sr-only"> — Home</span>
       </span>
     </a>
 
-    <!-- Desktop Floating Nav Pill (1280px+) -->
-    <nav
-      aria-label="Primary navigation"
-      class="glass-nav hidden h-[49px] items-center rounded-pill px-7 xl:flex"
-    >
-      <ul class="flex items-center gap-[26px] 2xl:gap-[32px]">
+    <!-- Desktop Primary Navigation (1280px+) -->
+    <nav aria-label="Primary navigation" class="hidden xl:block">
+      <ul class="flex items-center gap-6">
         {
           site.nav.map((item) => {
             const isActive = item.label === activeNav;
@@ -50,20 +47,16 @@ const { activeNav = 'Home' } = Astro.props;
               <li>
                 <a
                   href={item.href}
-                  data-nav-link={item.id}
                   aria-current={isActive ? 'page' : undefined}
                   class:list={[
-                    'nav-pill-link relative inline-flex h-[49px] items-center text-[14px] font-medium transition-colors duration-150',
-                    isActive
-                      ? 'is-active font-semibold text-gold-600'
-                      : 'text-navy-900 hover:text-gold-600',
+                    'relative inline-flex h-11 items-center text-sm font-medium transition-colors duration-150',
+                    isActive ? 'text-ink-1' : 'text-ink-2 hover:text-ink-1',
                   ]}
                 >
-                  {item.label}
-                  <span
-                    class="nav-underline pointer-events-none absolute bottom-[9px] left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-gold-500 transition-all duration-200"
-                    aria-hidden="true"
-                  />
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span class="absolute inset-x-0 bottom-2 h-[2px] bg-brand" aria-hidden="true" />
+                  )}
                 </a>
               </li>
             );
@@ -72,78 +65,57 @@ const { activeNav = 'Home' } = Astro.props;
       </ul>
     </nav>
 
-    <!-- Tablet Menu Pill + Right CTA / Mobile Hamburger -->
-    <div class="flex items-center gap-3">
-      <!-- Tablet Menu Pill (768px - 1279px) -->
-      <button
-        type="button"
-        id="tablet-menu-toggle"
-        class="glass-nav hidden h-[42px] items-center gap-2 rounded-pill px-4 text-[14px] font-semibold text-navy-900 transition-colors hover:text-gold-500 md:inline-flex xl:hidden"
-        aria-expanded="false"
-        aria-controls="mobile-menu-drawer"
-      >
-        <Menu class="h-4 w-4 text-blue-600" aria-hidden="true" />
-        <span>Menu</span>
-      </button>
-
-      <!-- Desktop & Tablet "Let's Connect" CTA -->
-      <a
-        href={site.headerCta.href}
-        class="btn-royal hidden h-[40px] rounded-[10px] px-4 text-[14px] md:inline-flex"
-      >
+    <!-- Actions: Desktop Connect CTA / Mobile & Tablet Menu -->
+    <div class="flex shrink-0 items-center gap-3">
+      <a href={site.headerCta.href} class="btn-primary hidden xl:inline-flex">
         <span>{site.headerCta.label}</span>
-        <span
-          class="inline-flex h-5 w-5 items-center justify-center rounded-[5px] bg-white/15"
-          aria-hidden="true"
-        >
-          <ArrowUpRight class="h-3.5 w-3.5" />
-        </span>
+        <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
       </a>
 
-      <!-- Mobile Hamburger (<768px, min 44x44 touch target) -->
       <button
         type="button"
         id="mobile-menu-toggle"
-        class="glass-nav inline-flex h-11 w-11 items-center justify-center rounded-full text-navy-900 md:hidden"
+        class="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-sm border border-control px-3 text-sm font-medium text-ink-1 transition-colors duration-150 hover:bg-surface-2 xl:hidden"
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu-drawer"
       >
-        <Menu class="h-5 w-5" aria-hidden="true" />
+        <Menu class="h-4 w-4" aria-hidden="true" />
+        <span class="hidden md:inline">Menu</span>
       </button>
     </div>
   </div>
 
-  <!-- Mobile & Tablet Full-Screen Menu Drawer -->
+  <!-- Full-Screen Mobile & Tablet Navigation Drawer -->
   <div
     id="mobile-menu-drawer"
-    class="fixed inset-0 z-50 hidden flex-col bg-sky-50/95 p-6 backdrop-blur-lg xl:hidden"
+    class="fixed inset-0 z-50 hidden min-h-[100dvh] flex-col bg-canvas p-6 text-ink-1 md:px-12 xl:hidden"
     role="dialog"
     aria-modal="true"
     aria-label="Mobile navigation"
   >
-    <div class="flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2.5" aria-label={site.brand.homeAriaLabel}>
-        <HsyMonogram size={44} />
-        <span class="font-heading text-[15px] font-bold leading-tight text-navy-900">
+    <div class="flex h-12 items-center justify-between border-b border-subtle pb-4">
+      <a href="/" class="flex items-center gap-3" aria-label={site.brand.homeAriaLabel}>
+        <HsyMonogram size={36} />
+        <span class="font-heading text-sm font-medium leading-tight text-ink-1">
           <span class="block">{site.brand.wordmarkLine1}</span>
-          <span class="block">{site.brand.wordmarkLine2}</span>
+          <span class="block text-ink-2">{site.brand.wordmarkLine2}</span>
         </span>
       </a>
       <button
         type="button"
         id="mobile-menu-close"
-        class="glass-nav inline-flex h-11 w-11 items-center justify-center rounded-full text-navy-900"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-control text-ink-1 transition-colors duration-150 hover:bg-surface-2"
         aria-label="Close navigation menu"
       >
         <X class="h-5 w-5" aria-hidden="true" />
       </button>
     </div>
 
-    <nav aria-label="Mobile primary navigation" class="mt-8 flex flex-1 flex-col justify-center">
-      <ul class="space-y-3">
+    <nav aria-label="Mobile primary navigation" class="mt-8 flex flex-1 flex-col justify-between">
+      <ul class="divide-y divide-subtle border-y border-subtle">
         {
-          site.nav.map((item) => {
+          site.nav.map((item, idx) => {
             const isActive = item.label === activeNav;
             return (
               <li>
@@ -151,14 +123,12 @@ const { activeNav = 'Home' } = Astro.props;
                   href={item.href}
                   data-mobile-nav-link
                   class:list={[
-                    'glass-nav flex min-h-[48px] items-center justify-between rounded-pill px-6 text-[16px] font-semibold transition-colors',
-                    isActive
-                      ? 'border-gold-600 text-gold-600'
-                      : 'text-navy-900 hover:text-gold-600',
+                    'flex min-h-[48px] items-center justify-between px-2 text-base font-medium transition-colors duration-150',
+                    isActive ? 'bg-selected text-ink-1' : 'text-ink-2 hover:text-ink-1',
                   ]}
                 >
                   <span>{item.label}</span>
-                  {isActive && <span class="h-2 w-2 rounded-full bg-gold-500" aria-hidden="true" />}
+                  <span class="font-mono text-xs tabular-nums text-ink-3">0{idx + 1}</span>
                 </a>
               </li>
             );
@@ -166,12 +136,8 @@ const { activeNav = 'Home' } = Astro.props;
         }
       </ul>
 
-      <div class="mt-8">
-        <a
-          href={site.headerCta.href}
-          data-mobile-nav-link
-          class="btn-royal flex h-12 w-full rounded-pill text-[15px]"
-        >
+      <div class="pt-6">
+        <a href={site.headerCta.href} data-mobile-nav-link class="btn-primary w-full">
           <span>{site.headerCta.label}</span>
           <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
         </a>
@@ -181,42 +147,23 @@ const { activeNav = 'Home' } = Astro.props;
 </header>
 
 <style>
-  .nav-pill-link .nav-underline {
-    width: 0;
+  [data-header][data-over-hero='true'] {
+    background-color: transparent;
+    border-bottom-color: transparent;
   }
 
-  .nav-pill-link:hover .nav-underline,
-  .nav-pill-link.is-active .nav-underline {
-    width: 22px;
-  }
-
-  [data-header][data-over-hero='true'] .header-wordmark {
-    color: #ffffff;
-    text-shadow: 0 2px 10px rgba(3, 10, 24, 0.6);
-  }
-
-  [data-header][data-over-hero='true'] .btn-royal {
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow: 0 6px 18px rgba(3, 10, 24, 0.35);
-  }
-
-  [data-header].is-scrolled > div {
-    padding-top: 12px;
-  }
-
-  [data-header].is-scrolled .glass-nav {
-    box-shadow: 0 10px 28px rgba(16, 38, 74, 0.14);
+  [data-header].is-scrolled[data-over-hero='true'] {
+    background-color: var(--bg);
+    border-bottom-color: var(--border-subtle);
   }
 </style>
 
 <script>
   const header = document.querySelector('[data-header]');
   const drawer = document.getElementById('mobile-menu-drawer');
-  const mobileToggle = document.getElementById('mobile-menu-toggle');
-  const tabletToggle = document.getElementById('tablet-menu-toggle');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
   const closeBtn = document.getElementById('mobile-menu-close');
   const drawerLinks = document.querySelectorAll('[data-mobile-nav-link]');
-
   const heroSection = document.getElementById('hero');
 
   const onScroll = () => {
@@ -224,10 +171,12 @@ const { activeNav = 'Home' } = Astro.props;
     header.classList.toggle('is-scrolled', window.scrollY > 24);
     if (heroSection) {
       const heroRect = heroSection.getBoundingClientRect();
-      if (heroRect.bottom > 78) {
+      if (heroRect.bottom > 72) {
         header.setAttribute('data-over-hero', 'true');
+        header.setAttribute('data-surface', 'dark');
       } else {
         header.removeAttribute('data-over-hero');
+        header.removeAttribute('data-surface');
       }
     }
   };
@@ -238,8 +187,7 @@ const { activeNav = 'Home' } = Astro.props;
     if (!drawer) return;
     drawer.classList.remove('hidden');
     drawer.classList.add('flex');
-    mobileToggle?.setAttribute('aria-expanded', 'true');
-    tabletToggle?.setAttribute('aria-expanded', 'true');
+    toggleBtn?.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     closeBtn?.focus();
   };
@@ -248,13 +196,12 @@ const { activeNav = 'Home' } = Astro.props;
     if (!drawer) return;
     drawer.classList.add('hidden');
     drawer.classList.remove('flex');
-    mobileToggle?.setAttribute('aria-expanded', 'false');
-    tabletToggle?.setAttribute('aria-expanded', 'false');
+    toggleBtn?.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    toggleBtn?.focus();
   };
 
-  mobileToggle?.addEventListener('click', openMenu);
-  tabletToggle?.addEventListener('click', openMenu);
+  toggleBtn?.addEventListener('click', openMenu);
   closeBtn?.addEventListener('click', closeMenu);
   drawerLinks.forEach((link) => link.addEventListener('click', closeMenu));
   window.addEventListener('keydown', (e) => {

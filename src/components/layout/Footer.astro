@@ -3,60 +3,48 @@ import { Linkedin, MapPin } from 'lucide-astro';
 import site from '../../../content/site.json';
 ---
 
-<footer class="relative mt-auto bg-white/50 backdrop-blur-sm">
-  <div class="divider-gold" style="height: 1px; box-shadow: none;" aria-hidden="true"></div>
-  <div class="border-t border-sky-200">
-    <div
-      class="mx-auto flex max-w-canvas flex-col items-center justify-between gap-4 px-6 py-4 md:flex-row md:px-[62px] lg:h-[67px] lg:py-0"
-    >
-      <!-- Left: Verified social links only -->
-      <div class="flex items-center gap-3.5">
-        {
-          site.footer.socials.map((social) => (
-            <a
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${social.label} profile`}
-              class="inline-flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] border-navy-900 text-navy-900 transition-colors hover:border-gold-600 hover:text-gold-600"
-            >
-              {social.id === 'linkedin' && <Linkedin class="h-4 w-4" aria-hidden="true" />}
-            </a>
-          ))
-        }
+<footer class="mt-auto border-t border-subtle bg-surface-1 text-ink-2">
+  <div class="rule-brass" aria-hidden="true"></div>
+  <div
+    class="mx-auto flex max-w-canvas flex-col gap-6 px-6 py-8 md:flex-row md:items-center md:justify-between md:px-12 xl:px-16"
+  >
+    <div class="flex items-center gap-4">
+      {
+        site.footer.socials.map((social) => (
+          <a
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${social.label} profile`}
+            class="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-control text-ink-1 transition-colors duration-150 hover:bg-surface-2"
+          >
+            {social.id === 'linkedin' && <Linkedin class="h-4 w-4" aria-hidden="true" />}
+          </a>
+        ))
+      }
+      <div class="text-sm">
+        <p class="font-heading font-medium text-ink-1">Dr. Selamu Yisihak Handiso</p>
+        <p class="text-xs text-ink-3">Innovation · Education · Africa's Prosperity</p>
       </div>
+    </div>
 
-      <!-- Center: Tagline -->
-      <p
-        class="text-center font-heading text-[11px] font-medium uppercase tracking-[0.14em] text-navy-900 sm:text-[13px] sm:tracking-[0.2em] md:text-[17px] md:tracking-[0.26em]"
+    <div class="flex flex-wrap items-center gap-6 text-sm">
+      <span class="inline-flex items-center gap-2 text-ink-2">
+        <MapPin class="h-4 w-4 text-ink-3" aria-hidden="true" />
+        <span>{site.footer.location}</span>
+      </span>
+      <a
+        href="/cv"
+        class="inline-flex min-h-[44px] items-center text-ink-2 transition-colors duration-150 hover:text-ink-1"
       >
-        {
-          site.footer.taglineParts.map((part, index) => (
-            <>
-              <span>{part}</span>
-              {index < site.footer.taglineParts.length - 1 && (
-                <span class="mx-2 text-gold-500" aria-hidden="true">
-                  &bull;
-                </span>
-              )}
-            </>
-          ))
-        }
-      </p>
-
-      <!-- Right: Location & Privacy -->
-      <div class="flex items-center gap-4 text-[14px] font-medium text-navy-900">
-        <span class="flex items-center gap-1.5">
-          <MapPin class="h-4 w-4 text-blue-600" aria-hidden="true" />
-          <span>{site.footer.location}</span>
-        </span>
-        <a
-          href="/privacy"
-          class="inline-flex min-h-[36px] items-center px-1.5 text-xs text-ink-500 underline-offset-2 hover:text-gold-600 hover:underline"
-        >
-          Privacy
-        </a>
-      </div>
+        Curriculum Vitae
+      </a>
+      <a
+        href="/privacy"
+        class="inline-flex min-h-[44px] items-center text-ink-2 transition-colors duration-150 hover:text-ink-1"
+      >
+        Privacy Notice
+      </a>
     </div>
   </div>
 </footer>
