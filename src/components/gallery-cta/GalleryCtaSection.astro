@@ -1,88 +1,142 @@
 ---
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-astro';
 import data from '../../../content/home-gallery-cta.json';
+
+const leadTile = data.tiles[0];
+const secondaryTiles = data.tiles.slice(1);
 ---
 
-<section
-  id="gallery"
-  class="relative border-t border-sky-200/60 bg-gradient-to-b from-[#F4FAFE] to-[#EAF5FC]/80 py-8 xl:min-h-[198px] xl:py-[18px]"
->
-  <div
-    class="mx-auto flex max-w-canvas flex-col items-stretch justify-between gap-8 px-6 md:px-[62px] xl:flex-row xl:items-center xl:gap-6"
-  >
-    <!-- Left: 4 Real Gallery Tiles -->
+<section id="gallery" class="border-t border-subtle bg-canvas py-16 md:py-24">
+  <div class="mx-auto max-w-canvas px-6 md:px-12 xl:px-16">
     <div
-      class="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 xl:flex xl:w-[1056px] xl:shrink-0"
+      class="flex flex-col justify-between gap-4 border-b border-subtle pb-6 sm:flex-row sm:items-end"
     >
-      {
-        data.tiles.map((tile, idx) => (
-          <button
-            type="button"
-            data-gallery-trigger={idx}
-            data-gallery-caption={tile.caption}
-            data-gallery-collection={tile.collection}
-            data-gallery-src={`${tile.basePath}/1200.jpg`}
-            data-gallery-alt={tile.alt}
-            class="group relative h-[165px] w-[255px] shrink-0 snap-start overflow-hidden rounded-[12px] border-[3px] border-white bg-sky-100 text-left shadow-[0_8px_18px_rgba(16,38,74,0.18)] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500 sm:w-full xl:w-[255px]"
-          >
+      <div>
+        <h2 class="font-heading text-[28px] font-semibold leading-[1.15] text-ink-1 md:text-[36px]">
+          Selected field archive
+        </h2>
+        <p class="mt-2 text-base text-ink-2">
+          Robotics laboratories, ministerial launches, and international institutional signings.
+        </p>
+      </div>
+
+      <a
+        href="/gallery"
+        class="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-brand transition-colors duration-150 hover:text-brand-hover"
+      >
+        <span>Browse full archive</span>
+        <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <!-- Asymmetric Feature Split: 1 Lead Photograph + 3 Indexed Thumbnails & CTA -->
+    <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <!-- Lead Interactive Photograph -->
+      <div class="lg:col-span-6">
+        <button
+          type="button"
+          data-gallery-trigger="0"
+          data-gallery-caption={leadTile.caption}
+          data-gallery-collection={leadTile.collection}
+          data-gallery-src={`${leadTile.basePath}/1200.jpg`}
+          data-gallery-alt={leadTile.alt}
+          class="group block w-full overflow-hidden rounded-md border border-subtle bg-surface-1 text-left transition-colors duration-150 hover:border-strong"
+        >
+          <div class="aspect-[16/10] w-full overflow-hidden bg-surface-2">
             <picture class="block h-full w-full">
               <source
                 type="image/avif"
-                srcset={`${tile.basePath}/480.avif 480w, ${tile.basePath}/768.avif 768w`}
-                sizes="255px"
+                srcset={`${leadTile.basePath}/480.avif 480w, ${leadTile.basePath}/768.avif 768w`}
+                sizes="(max-width: 1023px) 100vw, 600px"
               />
               <source
                 type="image/webp"
-                srcset={`${tile.basePath}/480.webp 480w, ${tile.basePath}/768.webp 768w`}
-                sizes="255px"
+                srcset={`${leadTile.basePath}/480.webp 480w, ${leadTile.basePath}/768.webp 768w`}
+                sizes="(max-width: 1023px) 100vw, 600px"
               />
               <img
-                src={`${tile.basePath}/480.jpg`}
-                alt={tile.alt}
-                width="480"
-                height="320"
+                src={`${leadTile.basePath}/768.jpg`}
+                alt={leadTile.alt}
+                width="768"
+                height="512"
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                class="h-full w-full object-cover transition-transform duration-150 group-hover:scale-[1.02]"
               />
             </picture>
-
-            {/* Bottom caption bar */}
-            <div
-              class="absolute inset-x-0 bottom-0 px-2.5 py-2.5 transition-opacity duration-200 group-hover:opacity-95"
-              style="background: linear-gradient(0deg, rgba(10, 25, 50, 0.88) 0%, rgba(10, 25, 50, 0.52) 65%, transparent 100%);"
-            >
-              <p class="line-clamp-2 text-[12.5px] font-semibold leading-[1.3] text-white">
-                {tile.caption}
-              </p>
-            </div>
-          </button>
-        ))
-      }
-    </div>
-
-    <!-- Right: CTA block with slanted gold accent line -->
-    <div id={data.cta.id} class="relative flex items-center gap-5 xl:w-[260px] xl:shrink-0">
-      <div
-        class="hidden h-[120px] w-[3px] shrink-0 origin-center rotate-[10deg] rounded-full bg-gradient-to-b from-gold-400 via-gold-500 to-gold-600 sm:block"
-        aria-hidden="true"
-      >
+          </div>
+          <div class="p-4">
+            <span class="font-mono text-xs text-ink-3">{leadTile.collection}</span>
+            <p class="mt-1 font-heading text-base font-medium text-ink-1">{leadTile.caption}</p>
+          </div>
+        </button>
       </div>
 
-      <div>
-        <h2
-          class="font-heading text-[24px] font-extrabold leading-[1.15] text-navy-900 xl:text-[25px]"
+      <!-- Secondary Indexed List + Collaboration CTA -->
+      <div class="flex flex-col justify-between gap-8 lg:col-span-6">
+        <ul class="divide-y divide-subtle border-y border-subtle">
+          {
+            secondaryTiles.map((tile, offset) => {
+              const idx = offset + 1;
+              return (
+                <li>
+                  <button
+                    type="button"
+                    data-gallery-trigger={idx}
+                    data-gallery-caption={tile.caption}
+                    data-gallery-collection={tile.collection}
+                    data-gallery-src={`${tile.basePath}/1200.jpg`}
+                    data-gallery-alt={tile.alt}
+                    class="group flex w-full items-center gap-4 px-2 py-3 text-left transition-colors duration-150 hover:bg-surface-1"
+                  >
+                    <div class="h-16 w-24 shrink-0 overflow-hidden rounded-sm bg-surface-2">
+                      <picture class="block h-full w-full">
+                        <source
+                          type="image/avif"
+                          srcset={`${tile.basePath}/480.avif 480w`}
+                          sizes="96px"
+                        />
+                        <source
+                          type="image/webp"
+                          srcset={`${tile.basePath}/480.webp 480w`}
+                          sizes="96px"
+                        />
+                        <img
+                          src={`${tile.basePath}/480.jpg`}
+                          alt={tile.alt}
+                          width="480"
+                          height="320"
+                          loading="lazy"
+                          decoding="async"
+                          class="h-full w-full object-cover"
+                        />
+                      </picture>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <span class="font-mono text-xs text-ink-3">{tile.collection}</span>
+                      <p class="mt-1 text-sm font-medium text-ink-1">{tile.caption}</p>
+                    </div>
+                    <ArrowRight
+                      class="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-brand"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </li>
+              );
+            })
+          }
+        </ul>
+
+        <!-- Direct Work Together CTA Panel -->
+        <div
+          id={data.cta.id}
+          class="flex flex-col justify-between gap-4 rounded-md border border-subtle bg-surface-1 p-6 sm:flex-row sm:items-center"
         >
-          {data.cta.title}
-        </h2>
-        <p class="mt-2 max-w-[230px] text-[14px] leading-[1.45] text-ink-500">
-          {data.cta.description}
-        </p>
-        <div class="mt-4">
-          <a
-            href={data.cta.buttonHref}
-            class="btn-gold h-[40px] w-[166px] rounded-pill text-[14px]"
-          >
+          <div>
+            <h3 class="font-heading text-xl font-semibold text-ink-1">{data.cta.title}</h3>
+            <p class="mt-1 text-sm text-ink-2">{data.cta.description}</p>
+          </div>
+          <a href={data.cta.buttonHref} class="btn-primary shrink-0">
             <span>{data.cta.buttonLabel}</span>
             <ArrowRight class="h-4 w-4" aria-hidden="true" />
           </a>
@@ -94,41 +148,37 @@ import data from '../../../content/home-gallery-cta.json';
   <!-- Accessible Lightbox Modal -->
   <div
     id="home-gallery-lightbox"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/85 p-4 backdrop-blur-sm"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-scrim p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="lightbox-caption"
   >
     <div
-      class="relative w-full max-w-3xl rounded-[18px] border border-sky-200/40 bg-white p-5 shadow-soft"
+      class="relative w-full max-w-3xl rounded-lg border border-subtle bg-canvas p-6 shadow-elevated"
     >
       <button
         type="button"
         id="lightbox-close"
-        class="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-sky-200 bg-white/95 text-navy-900 shadow-sm hover:border-gold-600 hover:text-gold-600"
+        class="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-sm border border-control bg-canvas text-ink-1 transition-colors duration-150 hover:bg-surface-2"
         aria-label="Close gallery preview"
       >
         <X class="h-5 w-5" aria-hidden="true" />
       </button>
 
-      <div class="overflow-hidden rounded-[12px] bg-sky-100">
-        <img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-full object-contain" />
+      <div class="overflow-hidden rounded-md bg-surface-1">
+        <img id="lightbox-img" src="" alt="" class="max-h-[70dvh] w-full object-contain" />
       </div>
 
       <div class="mt-4 flex items-center justify-between gap-4">
-        <div>
-          <p
-            id="lightbox-collection"
-            class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500"
-          >
-          </p>
-          <p id="lightbox-caption" class="font-heading text-sm font-bold text-navy-900"></p>
+        <div class="min-w-0">
+          <p id="lightbox-collection" class="font-mono text-xs text-ink-3"></p>
+          <p id="lightbox-caption" class="mt-1 font-heading text-base font-medium text-ink-1"></p>
         </div>
         <div class="flex shrink-0 items-center gap-2">
           <button
             type="button"
             id="lightbox-prev"
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-sky-200 text-navy-900 hover:border-blue-600"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-control text-ink-1 transition-colors duration-150 hover:bg-surface-2"
             aria-label="Previous photo"
           >
             <ChevronLeft class="h-4 w-4" aria-hidden="true" />
@@ -136,7 +186,7 @@ import data from '../../../content/home-gallery-cta.json';
           <button
             type="button"
             id="lightbox-next"
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-sky-200 text-navy-900 hover:border-blue-600"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-control text-ink-1 transition-colors duration-150 hover:bg-surface-2"
             aria-label="Next photo"
           >
             <ChevronRight class="h-4 w-4" aria-hidden="true" />
@@ -151,56 +201,61 @@ import data from '../../../content/home-gallery-cta.json';
   const triggers = Array.from(
     document.querySelectorAll<HTMLButtonElement>('[data-gallery-trigger]'),
   );
-  const lightbox = document.getElementById('home-gallery-lightbox');
-  const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
-  const captionEl = document.getElementById('lightbox-caption');
-  const collectionEl = document.getElementById('lightbox-collection');
+  const modal = document.getElementById('home-gallery-lightbox');
+  const modalImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const modalCaption = document.getElementById('lightbox-caption');
+  const modalCollection = document.getElementById('lightbox-collection');
   const closeBtn = document.getElementById('lightbox-close');
   const prevBtn = document.getElementById('lightbox-prev');
   const nextBtn = document.getElementById('lightbox-next');
 
   let currentIdx = 0;
 
-  const renderItem = (idx: number) => {
-    const item = triggers[idx];
-    if (!item || !captionEl || !collectionEl || !imgEl) return;
+  const showSlide = (idx: number) => {
+    const target = triggers[idx];
+    if (!target || !modalImg || !modalCaption || !modalCollection) return;
     currentIdx = idx;
-    imgEl.src = item.dataset.gallerySrc ?? '';
-    imgEl.alt = item.dataset.galleryAlt ?? '';
-    captionEl.textContent = item.dataset.galleryCaption ?? '';
-    collectionEl.textContent = item.dataset.galleryCollection ?? '';
+    modalImg.src = target.dataset.gallerySrc ?? '';
+    modalImg.alt = target.dataset.galleryAlt ?? '';
+    modalCaption.textContent = target.dataset.galleryCaption ?? '';
+    modalCollection.textContent = target.dataset.galleryCollection ?? '';
   };
 
-  const openLightbox = (idx: number) => {
-    if (!lightbox) return;
-    renderItem(idx);
-    lightbox.classList.remove('hidden');
-    lightbox.classList.add('flex');
+  const openModal = (idx: number) => {
+    if (!modal) return;
+    showSlide(idx);
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
     closeBtn?.focus();
   };
 
-  const closeLightbox = () => {
-    if (!lightbox) return;
-    lightbox.classList.add('hidden');
-    lightbox.classList.remove('flex');
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
     document.body.style.overflow = '';
     triggers[currentIdx]?.focus();
   };
 
-  triggers.forEach((btn, idx) => btn.addEventListener('click', () => openLightbox(idx)));
-  closeBtn?.addEventListener('click', closeLightbox);
-  prevBtn?.addEventListener('click', () =>
-    renderItem((currentIdx - 1 + triggers.length) % triggers.length),
-  );
-  nextBtn?.addEventListener('click', () => renderItem((currentIdx + 1) % triggers.length));
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
+  triggers.forEach((btn, idx) => {
+    btn.addEventListener('click', () => openModal(idx));
   });
+
+  closeBtn?.addEventListener('click', closeModal);
+  prevBtn?.addEventListener('click', () =>
+    showSlide((currentIdx - 1 + triggers.length) % triggers.length),
+  );
+  nextBtn?.addEventListener('click', () => showSlide((currentIdx + 1) % triggers.length));
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
   window.addEventListener('keydown', (e) => {
-    if (!lightbox || lightbox.classList.contains('hidden')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') renderItem((currentIdx - 1 + triggers.length) % triggers.length);
-    if (e.key === 'ArrowRight') renderItem((currentIdx + 1) % triggers.length);
+    if (!modal || modal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') showSlide((currentIdx - 1 + triggers.length) % triggers.length);
+    if (e.key === 'ArrowRight') showSlide((currentIdx + 1) % triggers.length);
   });
 </script>

@@ -4,7 +4,7 @@ interface Props {
   class?: string;
 }
 
-const { size = 58, class: className = '' } = Astro.props;
+const { size = 40, class: className = '' } = Astro.props;
 ---
 
 <svg
@@ -16,54 +16,24 @@ const { size = 58, class: className = '' } = Astro.props;
   class={className}
   aria-hidden="true"
 >
-  <defs>
-    <linearGradient
-      id="hsy-gold-grad"
-      x1="12"
-      y1="6"
-      x2="52"
-      y2="58"
-      gradientUnits="userSpaceOnUse"
-    >
-      <stop offset="0%" stop-color="#F7C752"></stop>
-      <stop offset="50%" stop-color="#E4A11B"></stop>
-      <stop offset="100%" stop-color="#C98710"></stop>
-    </linearGradient>
-    <linearGradient
-      id="hsy-navy-grad"
-      x1="16"
-      y1="16"
-      x2="48"
-      y2="48"
-      gradientUnits="userSpaceOnUse"
-    >
-      <stop offset="0%" stop-color="#17335F"></stop>
-      <stop offset="100%" stop-color="#0C1E3D"></stop>
-    </linearGradient>
-  </defs>
-
-  <!-- Original 12-tooth gear ring -->
   <path
     d="M28.5 4.2h7l1.2 5.1c1.6.4 3.1 1 4.5 1.8l4.4-2.8 4.9 4.9-2.8 4.4c.8 1.4 1.4 2.9 1.8 4.5l5.1 1.2v7l-5.1 1.2c-.4 1.6-1 3.1-1.8 4.5l2.8 4.4-4.9 4.9-4.4-2.8c-1.4.8-2.9 1.4-4.5 1.8l-1.2 5.1h-7l-1.2-5.1c-1.6-.4-3.1-1-4.5-1.8l-4.4 2.8-4.9-4.9 2.8-4.4c-.8-1.4-1.4-2.9-1.8-4.5l-5.1-1.2v-7l5.1-1.2c.4-1.6 1-3.1 1.8-4.5l-2.8-4.4 4.9-4.9 4.4 2.8c1.4-.8 2.9-1.4 4.5-1.8l1.2-5.1Z"
-    fill="url(#hsy-gold-grad)"
-    stroke="#B5750A"
+    fill="var(--brass)"
+    stroke="var(--brass)"
     stroke-width="1"
     stroke-linejoin="round"></path>
 
-  <!-- Inner navy disc -->
-  <circle cx="32" cy="32" r="19.5" fill="url(#hsy-navy-grad)" stroke="#F5BC3E" stroke-width="1.5"
+  <circle cx="32" cy="32" r="19.5" fill="var(--bg)" stroke="var(--brass)" stroke-width="1.5"
   ></circle>
 
-  <!-- HSY monogram -->
   <text
     x="32"
     y="36.5"
     text-anchor="middle"
-    fill="url(#hsy-gold-grad)"
+    fill="var(--brass)"
     font-family="Montserrat, system-ui, sans-serif"
     font-size="13.5"
-    font-weight="800"
-    letter-spacing="0.5"
+    font-weight="600"
   >
     HSY
   </text>

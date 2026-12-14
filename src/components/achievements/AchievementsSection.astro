@@ -1,46 +1,47 @@
 ---
-import { ExternalLink, Medal, Trophy } from 'lucide-astro';
+import { ArrowRight, ExternalLink, Medal, Trophy } from 'lucide-astro';
 import achievements from '../../../content/home-achievements.json';
 ---
 
-<section
-  id="achievements"
-  class="relative border-t border-sky-200/60 bg-gradient-to-b from-[#F4FAFE] to-[#EAF5FC] py-10 xl:min-h-[295px] xl:py-[24px]"
->
-  <div class="mx-auto max-w-canvas px-6 md:px-[62px]">
-    <!-- Section heading -->
-    <h2 class="font-heading text-[24px] leading-[1.2] text-navy-900 sm:text-[26px]">
-      <span class="font-extrabold uppercase">{achievements.headingBold}</span>{' '}
-      <span class="font-medium">{achievements.headingRegular}</span>
-    </h2>
-
-    <!-- Gold card + Vertical divider + Quote panel -->
+<section id="achievements" class="border-t border-subtle bg-canvas py-16 md:py-24">
+  <div class="mx-auto max-w-canvas px-6 md:px-12 xl:px-16">
     <div
-      class="mt-4 grid grid-cols-1 items-stretch gap-6 xl:grid-cols-[475px_1px_1fr] xl:gap-[28px]"
+      class="flex flex-col justify-between gap-4 border-b border-subtle pb-6 sm:flex-row sm:items-end"
     >
-      <!-- Left: Gold-bordered achievements card -->
-      <div class="bg-achievements-gold flex flex-col justify-center rounded-[14px] px-5 py-2">
-        <ul class="divide-y divide-[#F0D9A0]">
+      <h2 class="font-heading text-[28px] font-semibold leading-[1.15] text-ink-1 md:text-[36px]">
+        Achievements and highlights
+      </h2>
+      <a
+        href="/achievements"
+        class="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-brand transition-colors duration-150 hover:text-brand-hover"
+      >
+        <span>All awards &amp; certificates</span>
+        <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+      <!-- Left: Open milestone rows -->
+      <div class="lg:col-span-5">
+        <ul class="divide-y divide-subtle border-b border-subtle">
           {
             achievements.items.map((item) => (
-              <li class="flex items-start gap-3.5 py-3">
-                <div class="mt-0.5 shrink-0 text-gold-600" aria-hidden="true">
+              <li class="flex items-start gap-4 py-5 first:pt-2">
+                <div
+                  class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center text-ink-2"
+                  aria-hidden="true"
+                >
                   {item.icon === 'medal' ? (
-                    <Medal class="h-[34px] w-[34px] text-gold-500" />
+                    <Medal class="h-5 w-5 text-brass" />
                   ) : (
-                    <Trophy class="h-[30px] w-[30px] text-gold-500" />
+                    <Trophy class="h-5 w-5" />
                   )}
                 </div>
                 <div class="min-w-0">
-                  <div
-                    class:list={[
-                      'font-heading text-[15px] font-bold leading-snug',
-                      item.highlight ? 'uppercase text-[#B77900]' : 'text-[#7A4E00]',
-                    ]}
-                  >
-                    {item.title}
+                  <div class="font-heading text-base font-medium text-ink-1">
+                    {item.highlight ? 'First Place (Team)' : item.title}
                   </div>
-                  <div class="mt-0.5 text-[13px] leading-snug text-ink-500">{item.subtitle}</div>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-2">{item.subtitle}</p>
                 </div>
               </li>
             ))
@@ -48,50 +49,47 @@ import achievements from '../../../content/home-achievements.json';
         </ul>
       </div>
 
-      <!-- Vertical divider (desktop) -->
-      <div class="hidden h-full w-px bg-[#D5E3EF] xl:block" aria-hidden="true"></div>
-
-      <!-- Right: Glass quote panel with faded photo slot -->
+      <!-- Right: Editorial Quote & Competition Referee Photo -->
       <div
-        class="glass-card grid grid-cols-1 overflow-hidden rounded-[16px] md:grid-cols-[46%_54%] xl:min-h-[244px]"
+        class="grid grid-cols-1 overflow-hidden rounded-md border border-subtle bg-surface-1 md:grid-cols-2 lg:col-span-7"
       >
-        <div class="flex flex-col justify-center p-6 lg:p-7">
-          <span
-            class="block font-heading text-[34px] font-extrabold leading-none text-gold-400"
-            aria-hidden="true"
-          >
-            &ldquo;
-          </span>
-          <blockquote
-            class="-mt-1 font-heading text-[20px] font-bold leading-[1.3] text-navy-900 lg:text-[23px]"
-          >
-            {achievements.quote.text}
-          </blockquote>
-          <footer class="mt-3 text-[13.5px] text-ink-500">
-            <span>&mdash; {achievements.quote.attribution}, </span>
+        <div class="flex flex-col justify-between p-6 md:p-8">
+          <div>
+            <span class="font-heading text-2xl font-medium text-brass" aria-hidden="true">
+              &ldquo;
+            </span>
+            <blockquote
+              class="mt-2 font-heading text-xl font-medium leading-[1.35] text-ink-1 md:text-2xl"
+            >
+              {achievements.quote.text}
+            </blockquote>
+          </div>
+
+          <footer class="mt-6 border-t border-subtle pt-4 text-sm text-ink-2">
+            <p class="font-medium text-ink-1">{achievements.quote.attribution}</p>
             <a
               href={achievements.quote.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 font-medium text-blue-600 underline decoration-blue-400/60 underline-offset-2 hover:text-gold-600"
+              class="mt-1 inline-flex min-h-[44px] items-center gap-2 text-brand transition-colors duration-150 hover:text-brand-hover"
             >
               <span>{achievements.quote.sourceLabel}</span>
-              <ExternalLink class="h-3 w-3" aria-hidden="true" />
+              <ExternalLink class="h-4 w-4" aria-hidden="true" />
             </a>
           </footer>
         </div>
 
-        <div class="relative h-full min-h-[200px]">
+        <div class="min-h-[240px] bg-surface-2">
           <picture class="block h-full w-full">
             <source
               type="image/avif"
               srcset="/images/02-teaching-and-engineering/achievements-referee/480.avif 480w, /images/02-teaching-and-engineering/achievements-referee/768.avif 768w, /images/02-teaching-and-engineering/achievements-referee/1200.avif 1200w"
-              sizes="(max-width: 768px) 100vw, 420px"
+              sizes="(max-width: 767px) 100vw, 420px"
             />
             <source
               type="image/webp"
               srcset="/images/02-teaching-and-engineering/achievements-referee/480.webp 480w, /images/02-teaching-and-engineering/achievements-referee/768.webp 768w, /images/02-teaching-and-engineering/achievements-referee/1200.webp 1200w"
-              sizes="(max-width: 768px) 100vw, 420px"
+              sizes="(max-width: 767px) 100vw, 420px"
             />
             <img
               src="/images/02-teaching-and-engineering/achievements-referee/768.jpg"
@@ -100,7 +98,6 @@ import achievements from '../../../content/home-achievements.json';
               height="512"
               loading="lazy"
               decoding="async"
-              style="-webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%); mask-image: linear-gradient(90deg, transparent 0%, #000 24%);"
               class="h-full w-full object-cover object-center"
             />
           </picture>
