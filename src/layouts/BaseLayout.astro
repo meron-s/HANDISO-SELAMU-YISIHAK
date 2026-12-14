@@ -104,14 +104,24 @@ const jsonLdBlocks = [
 
     {
       preloadHero && (
-        <link
-          rel="preload"
-          as="image"
-          type="image/avif"
-          imagesrcset="/images/01-professional-profile/hero-backdrop/768.avif 768w, /images/01-professional-profile/hero-backdrop/1024.avif 1024w"
-          imagesizes="(max-width: 1023px) 200vw, 100vw"
-          fetchpriority="high"
-        />
+        <>
+          <link
+            rel="preload"
+            as="image"
+            type="image/avif"
+            imagesrcset="/images/01-professional-profile/hero-backdrop-ivory/768.avif 768w, /images/01-professional-profile/hero-backdrop-ivory/1024.avif 1024w"
+            imagesizes="100vw"
+            fetchpriority="high"
+          />
+          <link
+            rel="preload"
+            as="image"
+            type="image/avif"
+            imagesrcset="/images/01-professional-profile/about-podium/480.avif 480w, /images/01-professional-profile/about-podium/768.avif 768w"
+            imagesizes="(max-width: 1023px) 100vw, 560px"
+            fetchpriority="high"
+          />
+        </>
       )
     }
 
