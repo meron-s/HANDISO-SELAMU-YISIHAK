@@ -1,9 +1,10 @@
 ---
-import { Linkedin, Mail, MapPin, Mic, Send } from 'lucide-astro';
+import { ArrowUpRight, Check, ChevronDown, Linkedin, Mail, MapPin, Mic, Send } from 'lucide-astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import contact from '../../content/contact-page.json';
 
 const formEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '';
+const defaultEnquiryType = contact.enquiryTypes[0] ?? 'Academic & Research Collaboration';
 ---
 
 <BaseLayout
@@ -15,52 +16,44 @@ const formEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '';
     { name: 'Contact', url: '/contact' },
   ]}
 >
-  <!-- Hero Band -->
-  <section class="bg-hero-gradient relative overflow-hidden pb-14 pt-32 md:pt-40">
-    <div class="mx-auto max-w-canvas px-6 md:px-[62px]">
-      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-ink-500">
-        <a href="/" class="hover:text-gold-600">Home</a>
+  <!-- Editorial Page Header -->
+  <section class="border-b border-subtle bg-canvas pb-12 pt-28 md:pt-36">
+    <div class="mx-auto max-w-canvas px-6 md:px-12 xl:px-16">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-ink-3">
+        <a href="/" class="transition-colors duration-150 hover:text-ink-1">Home</a>
         <span class="mx-2" aria-hidden="true">/</span>
-        <span class="text-navy-900">Contact</span>
+        <span class="text-ink-1">Contact</span>
       </nav>
 
-      <div
-        class="inline-flex min-h-[32px] items-center rounded-[6px] border border-[#9CCBEA] bg-[#E3F1FB] px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#17509A]"
+      <h1
+        class="font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-ink-1 md:text-5xl"
       >
-        {contact.eyebrow}
-      </div>
-
-      <h1 class="mt-4 font-heading text-3xl font-extrabold leading-[1.1] text-navy-900 sm:text-5xl">
-        {contact.h1Prefix}
-        <span class="text-gold-gradient">{contact.h1Highlight}</span>
+        Contact &amp; collaboration
       </h1>
 
-      <p class="mt-3 max-w-3xl font-heading text-lg font-bold text-teal-700 sm:text-xl">
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-2">
         {contact.lead}
       </p>
     </div>
-    <div class="divider-gold mt-12" aria-hidden="true"></div>
   </section>
 
   <!-- Form + Direct Contact Details -->
-  <section class="bg-section-about py-14">
+  <section class="bg-surface-1 py-16">
     <div
-      class="mx-auto grid max-w-canvas grid-cols-1 gap-10 px-6 md:px-[62px] lg:grid-cols-[1.2fr_0.8fr]"
+      class="mx-auto grid max-w-canvas grid-cols-1 gap-10 px-6 md:px-12 lg:grid-cols-12 xl:px-16"
     >
       <!-- Contact Form -->
-      <div class="glass-card rounded-[18px] p-7 sm:p-9">
-        <h2 class="font-heading text-2xl font-extrabold uppercase text-navy-900">
-          Send an <span class="text-gold-500">Enquiry</span>
-        </h2>
+      <div class="rounded-md border border-subtle bg-canvas p-6 md:p-8 lg:col-span-7">
+        <h2 class="font-heading text-2xl font-semibold text-ink-1">Send an enquiry</h2>
 
         <form
           id="contact-form"
           data-endpoint={formEndpoint}
           data-fallback-email={contact.email}
-          class="mt-6 space-y-4"
+          class="mt-6 space-y-5"
           novalidate
         >
-          <!-- Honeypot field for spam protection -->
+          <!-- Honeypot field -->
           <div class="hidden" aria-hidden="true">
             <label>
               Leave this field empty
@@ -69,90 +62,155 @@ const formEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '';
           </div>
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label class="block">
-              <span class="text-xs font-semibold uppercase tracking-[0.06em] text-navy-900">
+            <div>
+              <label for="contact-name" class="block text-sm font-medium text-ink-1">
                 Full Name *
-              </span>
+              </label>
               <input
+                id="contact-name"
                 type="text"
                 name="name"
                 required
                 autocomplete="name"
-                class="mt-1.5 h-11 w-full rounded-[12px] border border-sky-200 bg-white px-4 text-sm text-navy-900 focus:border-blue-600 focus:outline-none"
+                aria-describedby="name-error"
+                class="mt-2 h-11 w-full rounded-sm border border-control bg-canvas px-4 text-base text-ink-1 focus:border-brand focus:outline-none"
               />
-            </label>
+              <p id="name-error" class="mt-1 hidden text-xs text-danger"></p>
+            </div>
 
-            <label class="block">
-              <span class="text-xs font-semibold uppercase tracking-[0.06em] text-navy-900">
+            <div>
+              <label for="contact-email" class="block text-sm font-medium text-ink-1">
                 Email Address *
-              </span>
+              </label>
               <input
+                id="contact-email"
                 type="email"
                 name="email"
                 required
                 autocomplete="email"
-                class="mt-1.5 h-11 w-full rounded-[12px] border border-sky-200 bg-white px-4 text-sm text-navy-900 focus:border-blue-600 focus:outline-none"
+                aria-describedby="email-error"
+                class="mt-2 h-11 w-full rounded-sm border border-control bg-canvas px-4 text-base text-ink-1 focus:border-brand focus:outline-none"
               />
-            </label>
+              <p id="email-error" class="mt-1 hidden text-xs text-danger"></p>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label class="block">
-              <span class="text-xs font-semibold uppercase tracking-[0.06em] text-navy-900">
+            <div>
+              <label for="contact-org" class="block text-sm font-medium text-ink-1">
                 Organization
-              </span>
+              </label>
               <input
+                id="contact-org"
                 type="text"
                 name="organization"
                 autocomplete="organization"
-                class="mt-1.5 h-11 w-full rounded-[12px] border border-sky-200 bg-white px-4 text-sm text-navy-900 focus:border-blue-600 focus:outline-none"
+                class="mt-2 h-11 w-full rounded-sm border border-control bg-canvas px-4 text-base text-ink-1 focus:border-brand focus:outline-none"
               />
-            </label>
+            </div>
 
-            <label class="block">
-              <span class="text-xs font-semibold uppercase tracking-[0.06em] text-navy-900">
+            <!-- Accessible Custom Select Popover (replaces native select) -->
+            <div class="relative">
+              <span id="enquiry-label" class="block text-sm font-medium text-ink-1">
                 Enquiry Type *
               </span>
-              <select
+              <input
+                type="hidden"
+                id="enquiry-type-input"
                 name="enquiryType"
-                required
-                class="mt-1.5 h-11 w-full rounded-[12px] border border-sky-200 bg-white px-4 text-sm text-navy-900 focus:border-blue-600 focus:outline-none"
+                value={defaultEnquiryType}
+              />
+              <button
+                type="button"
+                id="enquiry-trigger"
+                aria-labelledby="enquiry-label enquiry-selected-text"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="enquiry-listbox"
+                class="mt-2 flex h-11 w-full items-center justify-between gap-2 rounded-sm border border-control bg-canvas px-4 text-left text-base text-ink-1 transition-colors duration-150 hover:border-ink-1 focus:border-brand focus:outline-none"
               >
-                {contact.enquiryTypes.map((t) => <option value={t}>{t}</option>)}
-              </select>
-            </label>
+                <span id="enquiry-selected-text" class="truncate">{defaultEnquiryType}</span>
+                <ChevronDown class="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
+              </button>
+
+              <ul
+                id="enquiry-listbox"
+                role="listbox"
+                tabindex="-1"
+                aria-labelledby="enquiry-label"
+                class="absolute left-0 right-0 top-full z-30 mt-1 hidden rounded-sm border border-strong bg-canvas py-1 shadow-elevated"
+              >
+                {
+                  contact.enquiryTypes.map((typeOption, idx) => (
+                    <li
+                      role="option"
+                      data-enquiry-option={typeOption}
+                      aria-selected={idx === 0 ? 'true' : 'false'}
+                      tabindex="-1"
+                      class:list={[
+                        'flex min-h-[44px] cursor-pointer items-center justify-between px-4 text-sm transition-colors duration-150 hover:bg-surface-2',
+                        idx === 0 ? 'bg-selected text-ink-1' : 'text-ink-2',
+                      ]}
+                    >
+                      <span>{typeOption}</span>
+                      {idx === 0 && (
+                        <Check class="h-4 w-4 text-brand" data-check-icon aria-hidden="true" />
+                      )}
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
           </div>
 
-          <label class="block">
-            <span class="text-xs font-semibold uppercase tracking-[0.06em] text-navy-900">
+          <div>
+            <label for="contact-message" class="block text-sm font-medium text-ink-1">
               Message *
-            </span>
+            </label>
             <textarea
+              id="contact-message"
               name="message"
               required
               rows="5"
-              class="mt-1.5 w-full rounded-[12px] border border-sky-200 bg-white p-4 text-sm text-navy-900 focus:border-blue-600 focus:outline-none"
+              aria-describedby="message-error"
+              class="mt-2 w-full rounded-sm border border-control bg-canvas p-4 text-base text-ink-1 focus:border-brand focus:outline-none"
             ></textarea>
-          </label>
+            <p id="message-error" class="mt-1 hidden text-xs text-danger"></p>
+          </div>
 
-          <label class="flex items-start gap-2.5 text-xs text-ink-700">
-            <input
-              type="checkbox"
-              name="consent"
-              required
-              class="mt-0.5 h-4 w-4 rounded border-sky-200"
-            />
-            <span>
-              I agree to the{' '}
-              <a href="/privacy" class="font-semibold text-blue-600 underline underline-offset-2">
-                Privacy Notice
-              </a>{' '}
-              and consent to my enquiry details being used to respond to my message.
-            </span>
-          </label>
+          <!-- Custom Accessible Consent Switch (replaces native checkbox) -->
+          <div>
+            <div class="flex items-start gap-3">
+              <button
+                type="button"
+                id="consent-switch"
+                role="switch"
+                aria-checked="false"
+                aria-describedby="consent-error"
+                class="mt-1 inline-flex h-6 w-11 shrink-0 items-center rounded-sm border border-control bg-surface-2 p-1 transition-colors duration-150 focus-visible:outline-2"
+              >
+                <span class="sr-only">Consent to enquiry privacy terms</span>
+                <span
+                  id="consent-thumb"
+                  class="block h-4 w-4 rounded-sm bg-canvas shadow-subtle transition-transform duration-150"
+                ></span>
+              </button>
+              <label for="consent-switch" class="text-sm leading-relaxed text-ink-2">
+                I agree to the{' '}
+                <a
+                  href="/privacy"
+                  class="font-medium text-brand underline underline-offset-2 hover:text-brand-hover"
+                >
+                  Privacy Notice
+                </a>{' '}
+                and consent to my enquiry details being used to respond to my message.
+              </label>
+            </div>
+            <p id="consent-error" class="mt-2 hidden text-xs text-danger"></p>
+          </div>
 
           <div class="pt-2">
-            <button type="submit" class="btn-gold h-[46px] rounded-pill px-7 text-[15px]">
+            <button type="submit" class="btn-primary">
               <Send class="h-4 w-4" aria-hidden="true" />
               <span>Send Message</span>
             </button>
@@ -160,69 +218,68 @@ const formEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '';
 
           <p
             id="contact-status"
-            class="hidden rounded-[12px] px-4 py-3 text-sm font-medium"
+            class="hidden rounded-sm border px-4 py-3 text-sm font-medium"
             role="status"
           >
           </p>
         </form>
       </div>
 
-      <!-- Direct Details & Speaker Topics -->
-      <aside class="space-y-6">
-        <div class="glass-card rounded-[18px] p-6">
-          <h2 class="font-heading text-lg font-bold text-navy-900">Direct Contact</h2>
-          <ul class="mt-4 space-y-4 text-sm">
-            <li class="flex items-start gap-3">
-              <Mail class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
-              <div>
-                <div class="text-xs font-semibold uppercase tracking-[0.06em] text-ink-500">
-                  Institutional Email
-                </div>
-                <a
-                  href={`mailto:${contact.email}`}
-                  class="font-semibold text-navy-900 hover:text-gold-600"
-                >
-                  {contact.email}
-                </a>
+      <!-- Direct Details & Speaking Topics -->
+      <aside class="space-y-8 lg:col-span-5">
+        <div class="rounded-md border border-subtle bg-canvas p-6">
+          <h2 class="font-heading text-lg font-medium text-ink-1">Direct contact</h2>
+          <dl class="mt-4 divide-y divide-subtle border-t border-subtle">
+            <div class="flex items-start gap-3 py-4">
+              <Mail class="mt-1 h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
+              <div class="min-w-0">
+                <dt class="text-xs text-ink-3">Institutional email</dt>
+                <dd class="mt-1">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    class="break-all text-sm font-medium text-ink-1 transition-colors duration-150 hover:text-brand"
+                  >
+                    {contact.email}
+                  </a>
+                </dd>
               </div>
-            </li>
+            </div>
 
-            <li class="flex items-start gap-3">
-              <MapPin class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
+            <div class="flex items-start gap-3 py-4">
+              <MapPin class="mt-1 h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
               <div>
-                <div class="text-xs font-semibold uppercase tracking-[0.06em] text-ink-500">
-                  Location
-                </div>
-                <div class="font-semibold text-navy-900">{contact.location}</div>
+                <dt class="text-xs text-ink-3">Location</dt>
+                <dd class="mt-1 text-sm font-medium text-ink-1">{contact.location}</dd>
               </div>
-            </li>
+            </div>
 
-            <li class="flex items-start gap-3">
-              <Linkedin class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
+            <div class="flex items-start gap-3 py-4">
+              <Linkedin class="mt-1 h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
               <div>
-                <div class="text-xs font-semibold uppercase tracking-[0.06em] text-ink-500">
-                  LinkedIn
-                </div>
-                <a
-                  href={contact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-semibold text-blue-600 hover:text-gold-600"
-                >
-                  View Verified Profile &nearr;
-                </a>
+                <dt class="text-xs text-ink-3">LinkedIn</dt>
+                <dd class="mt-1">
+                  <a
+                    href={contact.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-sm font-medium text-brand hover:text-brand-hover"
+                  >
+                    <span>View verified profile</span>
+                    <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </dd>
               </div>
-            </li>
-          </ul>
+            </div>
+          </dl>
         </div>
 
-        <div class="glass-card rounded-[18px] p-6">
+        <div class="rounded-md border border-subtle bg-canvas p-6">
           <div class="flex items-center gap-2">
-            <Mic class="h-5 w-5 text-gold-500" aria-hidden="true" />
-            <h2 class="font-heading text-lg font-bold text-navy-900">Speaking Topics</h2>
+            <Mic class="h-4 w-4 text-brass" aria-hidden="true" />
+            <h2 class="font-heading text-lg font-medium text-ink-1">Speaking topics</h2>
           </div>
-          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-700">
-            {contact.speakerTopics.map((topic) => <li>{topic}</li>)}
+          <ul class="mt-4 divide-y divide-subtle border-t border-subtle text-sm text-ink-2">
+            {contact.speakerTopics.map((topic) => <li class="py-3">{topic}</li>)}
           </ul>
         </div>
       </aside>
@@ -233,21 +290,158 @@ const formEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '';
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const statusEl = document.getElementById('contact-status');
+  const nameInput = document.getElementById('contact-name') as HTMLInputElement | null;
+  const emailInput = document.getElementById('contact-email') as HTMLInputElement | null;
+  const msgInput = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+  const nameErr = document.getElementById('name-error');
+  const emailErr = document.getElementById('email-error');
+  const msgErr = document.getElementById('message-error');
+
+  // Accessible Select Listbox
+  const enquiryTrigger = document.getElementById('enquiry-trigger');
+  const enquiryListbox = document.getElementById('enquiry-listbox');
+  const enquirySelectedText = document.getElementById('enquiry-selected-text');
+  const enquiryInput = document.getElementById('enquiry-type-input') as HTMLInputElement | null;
+  const enquiryOptions = Array.from(
+    document.querySelectorAll<HTMLLIElement>('[data-enquiry-option]'),
+  );
+
+  const closeListbox = () => {
+    enquiryListbox?.classList.add('hidden');
+    enquiryTrigger?.setAttribute('aria-expanded', 'false');
+  };
+
+  const openListbox = () => {
+    if (!enquiryListbox || !enquiryTrigger) return;
+    enquiryListbox.classList.remove('hidden');
+    enquiryTrigger.setAttribute('aria-expanded', 'true');
+    const selected = enquiryOptions.find((o) => o.getAttribute('aria-selected') === 'true');
+    (selected ?? enquiryOptions[0])?.focus();
+  };
+
+  const selectEnquiry = (opt: HTMLLIElement) => {
+    const val = opt.dataset.enquiryOption ?? '';
+    if (enquiryInput) enquiryInput.value = val;
+    if (enquirySelectedText) enquirySelectedText.textContent = val;
+    enquiryOptions.forEach((o) => {
+      const active = o === opt;
+      o.setAttribute('aria-selected', active ? 'true' : 'false');
+      o.classList.toggle('bg-selected', active);
+      o.classList.toggle('text-ink-1', active);
+      o.classList.toggle('text-ink-2', !active);
+    });
+    closeListbox();
+    enquiryTrigger?.focus();
+  };
+
+  enquiryTrigger?.addEventListener('click', () => {
+    const open = enquiryTrigger.getAttribute('aria-expanded') === 'true';
+    if (open) closeListbox();
+    else openListbox();
+  });
+
+  enquiryOptions.forEach((opt, idx) => {
+    opt.addEventListener('click', () => selectEnquiry(opt));
+    opt.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectEnquiry(opt);
+      } else if (e.key === 'Escape') {
+        closeListbox();
+        enquiryTrigger?.focus();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        enquiryOptions[(idx + 1) % enquiryOptions.length]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        enquiryOptions[(idx - 1 + enquiryOptions.length) % enquiryOptions.length]?.focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (
+      !enquiryTrigger?.contains(e.target as Node) &&
+      !enquiryListbox?.contains(e.target as Node)
+    ) {
+      closeListbox();
+    }
+  });
+
+  // Accessible Consent Switch
+  const consentBtn = document.getElementById('consent-switch');
+  const consentThumb = document.getElementById('consent-thumb');
+  const consentErr = document.getElementById('consent-error');
+  let consented = false;
+
+  const setConsent = (next: boolean) => {
+    consented = next;
+    consentBtn?.setAttribute('aria-checked', consented ? 'true' : 'false');
+    consentBtn?.classList.toggle('bg-brand', consented);
+    consentBtn?.classList.toggle('border-brand', consented);
+    consentBtn?.classList.toggle('bg-surface-2', !consented);
+    consentThumb?.classList.toggle('translate-x-5', consented);
+    if (consented && consentErr) {
+      consentErr.classList.add('hidden');
+      consentErr.textContent = '';
+    }
+  };
+
+  consentBtn?.addEventListener('click', () => setConsent(!consented));
+
+  const setFieldError = (el: HTMLElement | null, msg: string) => {
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    } else {
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+  };
 
   const showStatus = (msg: string, isError = false) => {
     if (!statusEl) return;
     statusEl.textContent = msg;
-    statusEl.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'bg-sky-100', 'text-navy-900');
-    statusEl.classList.add(isError ? 'bg-red-50' : 'bg-sky-100');
-    statusEl.classList.add(isError ? 'text-red-700' : 'text-navy-900');
+    statusEl.classList.remove(
+      'hidden',
+      'border-danger',
+      'text-danger',
+      'border-strong',
+      'text-ink-1',
+    );
+    statusEl.classList.add(
+      'bg-surface-2',
+      isError ? 'border-danger' : 'border-strong',
+      isError ? 'text-danger' : 'text-ink-1',
+    );
   };
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
+
+    let valid = true;
+    if (!nameInput?.value.trim()) {
+      setFieldError(nameErr, 'Please enter your full name.');
+      valid = false;
+    } else setFieldError(nameErr, '');
+
+    if (!emailInput?.value.trim() || !emailInput.validity.valid) {
+      setFieldError(emailErr, 'Please enter a valid email address.');
+      valid = false;
+    } else setFieldError(emailErr, '');
+
+    if (!msgInput?.value.trim()) {
+      setFieldError(msgErr, 'Please include a short message.');
+      valid = false;
+    } else setFieldError(msgErr, '');
+
+    if (!consented) {
+      setFieldError(consentErr, 'Please confirm consent to the Privacy Notice.');
+      valid = false;
+    } else setFieldError(consentErr, '');
+
+    if (!valid) return;
 
     const data = new FormData(form);
     if (String(data.get('_gotcha') ?? '').trim() !== '') {
@@ -282,6 +476,7 @@ const formEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '';
       });
       if (res.ok) {
         form.reset();
+        setConsent(false);
         showStatus('Thank you. Your enquiry has been sent.');
       } else {
         showStatus(
